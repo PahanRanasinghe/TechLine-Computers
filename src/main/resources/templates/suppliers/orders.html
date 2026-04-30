@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <h1>Purchase Orders - <span th:text="${supplier.name}">Supplier</span></h1>
+    <a href="/suppliers" class="btn">Back to Suppliers</a>
+    <a th:href="@{/suppliers/orders/new}" class="btn">New Purchase Order</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.id}">-</td>
+            <td th:text="${o.orderDate != null ? #temporals.format(o.orderDate, 'yyyy-MM-dd') : '-'}">-</td>
+            <td th:text="${o.status}">-</td>
+            <td th:text="${o.totalAmount}">-</td>
+            <td>
+                <a th:href="@{/suppliers/orders/{id}/invoice(id=${o.id})}" class="btn btn-small" style="margin-right: 5px;">View Invoice</a>
+                <form th:if="${o.status.name() == 'PENDING'}" th:action="@{/suppliers/orders/{id}/status(id=${o.id})}" method="post" style="display:inline;">
+                    <input type="hidden" name="status" value="APPROVED">
+                    <input type="hidden" name="redirectUrl" th:value="'/suppliers/' + ${supplier.id} + '/orders'">
+                    <button type="submit" class="btn btn-small">Approve</button>
+                </form>
+                <form th:if="${o.status.name() == 'APPROVED'}" th:action="@{/suppliers/orders/{id}/status(id=${o.id})}" method="post" style="display:inline;">
+                    <input type="hidden" name="status" value="DELIVERED">
+                    <input type="hidden" name="redirectUrl" th:value="'/suppliers/' + ${supplier.id} + '/orders'">
+                    <button type="submit" class="btn btn-small" style="background-color: green; color: white; border: none;">Mark Delivered</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(orders)}">No orders for this supplier.</p>
+</section>
+</body>
+</html>

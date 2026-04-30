@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Figure 3.3: Sales Process Workflow</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .diagram { width: 700px; }
+        .title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+        .caption {
+            text-align: center;
+            font-size: 11px;
+            font-style: italic;
+            color: #555;
+            margin-top: 18px;
+        }
+
+        /* Start / End ovals */
+        .terminal {
+            text-align: center;
+            margin: 0 auto;
+            width: 160px;
+            padding: 10px 0;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .start { background: #2E7D32; }
+        .end   { background: #C62828; }
+
+        /* Step box */
+        .step {
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        .step-number {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        .step-detail {
+            font-size: 10px;
+            color: #555;
+            line-height: 1.5;
+        }
+        .step-component {
+            display: inline-block;
+            font-size: 9px;
+            padding: 1px 7px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        /* Arrow */
+        .arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3px 0;
+        }
+        .arrow-line {
+            width: 2px;
+            height: 12px;
+            background: #999;
+        }
+        .arrow-head {
+            width: 0; height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 7px solid #999;
+        }
+
+        /* Color theme — orange for Sales */
+        .s-browse     { border-color: #1565C0; background: #E3F2FD; }
+        .s-browse .step-title { color: #1565C0; }
+        .s-browse .step-number { background: #1565C0; }
+        .s-browse .step-component { background: #BBDEFB; color: #0D47A1; }
+
+        .s-cart        { border-color: #E65100; background: #FFF3E0; }
+        .s-cart .step-title { color: #E65100; }
+        .s-cart .step-number { background: #E65100; }
+        .s-cart .step-component { background: #FFE0B2; color: #BF360C; }
+
+        .s-checkout    { border-color: #6A1B9A; background: #F3E5F5; }
+        .s-checkout .step-title { color: #6A1B9A; }
+        .s-checkout .step-number { background: #6A1B9A; }
+        .s-checkout .step-component { background: #E1BEE7; color: #4A148C; }
+
+        .s-process     { border-color: #2E7D32; background: #E8F5E9; }
+        .s-process .step-title { color: #2E7D32; }
+        .s-process .step-number { background: #2E7D32; }
+        .s-process .step-component { background: #C8E6C9; color: #1B5E20; }
+
+        .s-notify      { border-color: #C62828; background: #FFEBEE; }
+        .s-notify .step-title { color: #C62828; }
+        .s-notify .step-number { background: #C62828; }
+        .s-notify .step-component { background: #FFCDD2; color: #B71C1C; }
+
+        .s-done        { border-color: #00695C; background: #E0F2F1; }
+        .s-done .step-title { color: #00695C; }
+        .s-done .step-number { background: #00695C; }
+        .s-done .step-component { background: #B2DFDB; color: #004D40; }
+    </style>
+</head>
+<body>
+
+<div class="diagram">
+    <div class="title">Figure 3.3: Sales Process Workflow</div>
+
+    <!-- START -->
+    <div class="terminal start">START</div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 1 -->
+    <div class="step s-browse">
+        <div class="step-number">1</div>
+        <div class="step-content">
+            <div class="step-title">Browse Store</div>
+            <div class="step-detail">
+                Customer or sales staff navigates to the online store (/store). Products are displayed with images, names, prices, and stock availability. Products can be searched by name/code and filtered by category.
+            </div>
+            <span class="step-component">StoreController → store.html</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 2 -->
+    <div class="step s-browse">
+        <div class="step-number">2</div>
+        <div class="step-content">
+            <div class="step-title">View Product Details</div>
+            <div class="step-detail">
+                User selects a product to view detailed information including specifications, warranty period, unit price, and current stock quantity.
+            </div>
+            <span class="step-component">StoreController → product-details.html</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 3 -->
+    <div class="step s-cart">
+        <div class="step-number">3</div>
+        <div class="step-content">
+            <div class="step-title">Add to Cart</div>
+            <div class="step-detail">
+                User adds the product to the session-scoped shopping cart with a specified quantity. The system validates that the requested quantity does not exceed available stock. If the product already exists in the cart, the quantity is updated.
+            </div>
+            <span class="step-component">CartController → Cart (session-scoped model)</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 4 -->
+    <div class="step s-cart">
+        <div class="step-number">4</div>
+        <div class="step-content">
+            <div class="step-title">Review Cart</div>
+            <div class="step-detail">
+                User navigates to the cart page (/cart) to review all added items. The cart displays each item's name, unit price, quantity, subtotal, and the calculated grand total. Items can be removed or quantities adjusted.
+            </div>
+            <span class="step-component">CartController → sales/cart.html</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 5 -->
+    <div class="step s-checkout">
+        <div class="step-number">5</div>
+        <div class="step-content">
+            <div class="step-title">Proceed to Checkout</div>
+            <div class="step-detail">
+                User initiates checkout (/cart/checkout). The checkout form allows: selection of an existing customer or creation of a new customer profile, choice of delivery method (Pickup / Delivery), and selection of payment method (Cash / Card / Bank Transfer).
+            </div>
+            <span class="step-component">CartController → checkout.html</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 6 -->
+    <div class="step s-process">
+        <div class="step-number">6</div>
+        <div class="step-content">
+            <div class="step-title">Confirm Sale & Process Transaction</div>
+            <div class="step-detail">
+                Upon confirmation, SaleService performs the following in a single transaction:<br>
+                ① Creates a Sale record with timestamp and total amount<br>
+                ② Creates SaleItem records for each cart item (product, quantity, price)<br>
+                ③ Reduces Product.quantityInStock by the sold quantity for each item<br>
+                ④ Clears the shopping cart session
+            </div>
+            <span class="step-component">SaleService → Sale, SaleItem, Product entities</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 7 -->
+    <div class="step s-notify">
+        <div class="step-number">7</div>
+        <div class="step-content">
+            <div class="step-title">Send Order Confirmation Email</div>
+            <div class="step-detail">
+                EmailService sends a professionally formatted HTML email to the customer's email address containing the order number, itemised product list, shipping cost, and total amount paid.
+            </div>
+            <span class="step-component">EmailService → JavaMailSender (SMTP)</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Step 8 -->
+    <div class="step s-done">
+        <div class="step-number">8</div>
+        <div class="step-content">
+            <div class="step-title">Display Order Success & Invoice Available</div>
+            <div class="step-detail">
+                User is redirected to the order success page (/order-success) confirming the transaction. The completed sale appears in the sales list, and a PDF invoice can be generated and downloaded via InvoicePdfService.
+            </div>
+            <span class="step-component">SalesController → order-success.html | InvoicePdfService → PDF</span>
+        </div>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- END -->
+    <div class="terminal end">END</div>
+
+    <div class="caption">Figure 3.3: Sales Process Workflow — End-to-end flow from product browsing to order completion</div>
+</div>
+
+</body>
+</html>

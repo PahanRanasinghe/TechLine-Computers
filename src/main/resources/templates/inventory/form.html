@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <div class="form-container">
+        <div class="form-header">
+            <h1 th:text="${product.id != null ? 'Edit Product' : 'Add Product'}">Product</h1>
+            <a href="/inventory" class="btn btn-back">Back to Inventory</a>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <svg style="width: 20px; height: 20px; flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span th:text="${error}"></span>
+        </div>
+
+        <form th:action="@{/inventory/save}" th:object="${product}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Code</label>
+                <input type="text" th:field="*{code}" placeholder="e.g. PC-RAM-001" required>
+            </div>
+
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" th:field="*{name}" placeholder="e.g. Corsair Vengeance 16GB" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="categoryId" required>
+                    <option value="">-- Select category --</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${product.category != null && product.category.id == c.id}">Category</option>
+                </select>
+                <span class="hint-text">(RAM, SSD, Motherboard, CPU, GPU, PSU)</span>
+            </div>
+
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="url" th:field="*{imageUrl}" placeholder="">
+                <span class="hint-text">Leave blank to use default icon</span>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea th:field="*{description}" rows="3" placeholder="Describe the item details..."></textarea>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Unit Price (Rs.)</label>
+                    <input type="number" th:field="*{unitPrice}" step="0.01" min="0" oninvalid="this.setCustomValidity(this.value === '' ? 'Please fill out this field.' : 'Unit Price Must be Positive')" oninput="this.setCustomValidity('')" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity in Stock</label>
+                    <input type="number" th:field="*{quantityInStock}" min="0" oninvalid="this.setCustomValidity(this.value === '' ? 'Please fill out this field.' : 'Quantity in Stock Must be Positive')" oninput="this.setCustomValidity('')" required>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Min Stock Level</label>
+                    <input type="number" th:field="*{minStockLevel}" min="0" oninvalid="this.setCustomValidity(this.value === '' ? 'Please fill out this field.' : 'Stock Level Must be Positive')" oninput="this.setCustomValidity('')" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Warranty (months)</label>
+                    <input type="number" th:field="*{warrantyMonths}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Specifications</label>
+                <textarea th:field="*{specifications}" placeholder="e.g. Socket AM4, DDR4, 3200Mhz"></textarea>
+            </div>
+
+            <hr>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Save Product</button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

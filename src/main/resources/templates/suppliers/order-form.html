@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <div class="form-container">
+        <div class="form-header">
+            <h1>New Purchase Order</h1>
+            <a href="/suppliers" class="btn">Back</a>
+            <p th:if="${param.error}" class="alert">Please add at least one item.</p>
+        </div>
+
+        <form th:action="@{/suppliers/orders/save}" method="post">
+            <div class="form-group">
+                <label>Supplier</label>
+                <select name="supplierId" required>
+                    <option value="">-- Select Supplier --</option>
+                    <option th:each="s : ${suppliers}" th:value="${s.id}" th:text="${s.name}">Supplier</option>
+                </select>
+            </div>
+            <h3>Items</h3>
+            <table id="itemsTable">
+                <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>
+                        <select class="product-select" onchange="updateProductStats(this)">
+                            <option value="">-- Select --</option>
+                            <option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name + ' (' + p.code + ')'}" th:data-stock="${p.quantityInStock}" th:data-min="${p.minStockLevel}" th:data-price="${p.unitPrice}">Product</option>
+                        </select>
+                        <div class="product-stats" style="font-size: 0.85em; color: #555; margin-top: 4px; min-height: 1.2em;"></div>
+                    </td>
+                    <td><input type="number" name="qty" min="1" value="1" style="width: 80px;" oninput="calculateTotals()"></td>
+                    <td><input type="number" name="unitPrice" step="0.01" min="0" placeholder="0.00" style="width: 100px;" oninput="calculateTotals()"></td>
+                    <td><span class="line-total">0.00</span></td>
+                </tr>
+                </tbody>
+            </table>
+            <div style="text-align: right; margin-top: 15px; margin-bottom: 15px; font-size: 1.1em;">
+                <strong>Grand Total: <span id="grandTotal">0.00</span></strong>
+            </div>
+            <button type="button" onclick="addRow()" class="btn">Add row</button>
+            <input type="hidden" name="items" id="itemsInput">
+            <br><br>
+            <button type="submit" class="btn">Create Order</button>
+        </form>
+    </div>>
+
+    <script th:inline="javascript">
+        function calculateTotals() {
+            var grandTotal = 0;
+            document.querySelectorAll('#itemsTable tbody tr').forEach(function(tr) {
+                var qtyStr = tr.querySelector('input[name="qty"]').value;
+                var priceStr = tr.querySelector('input[name="unitPrice"]').value;
+                var qty = parseFloat(qtyStr) || 0;
+                var price = parseFloat(priceStr) || 0;
+                var lineTotal = qty * price;
+                
+                var totalSpan = tr.querySelector('.line-total');
+                if(totalSpan) {
+                    totalSpan.textContent = lineTotal.toFixed(2);
+                }
+                grandTotal += lineTotal;
+            });
+            var grandTotalEl = document.getElementById('grandTotal');
+            if(grandTotalEl) {
+                grandTotalEl.textContent = grandTotal.toFixed(2);
+            }
+        }
+
+        function updateProductStats(selectEl) {
+            var statsDiv = selectEl.parentElement.querySelector('.product-stats');
+            var selectedOption = selectEl.options[selectEl.selectedIndex];
+            var row = selectEl.closest('tr');
+            var priceInput = row.querySelector('input[name="unitPrice"]');
+            if (selectedOption && selectedOption.value) {
+                var stock = selectedOption.getAttribute('data-stock') || 0;
+                var min = selectedOption.getAttribute('data-min') || 0;
+                var price = selectedOption.getAttribute('data-price') || '';
+                var stockInt = parseInt(stock);
+                var minInt = parseInt(min);
+                var dangerAlert = (stockInt <= minInt) ? ' <span style="color: #d9534f; font-weight: bold;">(Danger Zone)</span>' : '';
+                statsDiv.innerHTML = 'Stock: <strong>' + stock + '</strong> | Min: ' + min + dangerAlert;
+                /* Auto-fill unit price from product data */
+                if (price) {
+                    priceInput.value = parseFloat(price).toFixed(2);
+                }
+            } else {
+                statsDiv.innerHTML = '';
+                priceInput.value = '';
+            }
+            calculateTotals();
+        }
+
+        function addRow() {
+            var tbody = document.querySelector('#itemsTable tbody');
+            var row = tbody.rows[0].cloneNode(true);
+            row.querySelector('.product-select').selectedIndex = 0;
+            row.querySelector('input[name="qty"]').value = 1;
+            row.querySelector('input[name="unitPrice"]').value = '';
+            var lineTotalSpan = row.querySelector('.line-total');
+            if(lineTotalSpan) {
+                lineTotalSpan.textContent = '0.00';
+            }
+            var statsDiv = row.querySelector('.product-stats');
+            if(statsDiv) {
+                statsDiv.innerHTML = '';
+            }
+            tbody.appendChild(row);
+            calculateTotals();
+        }
+        document.querySelector('form').addEventListener('submit', function() {
+            var parts = [];
+            document.querySelectorAll('#itemsTable tbody tr').forEach(function(tr) {
+                var sel = tr.querySelector('.product-select');
+                var qty = tr.querySelector('input[name="qty"]').value;
+                var price = tr.querySelector('input[name="unitPrice"]').value;
+                if (sel && sel.value && qty && price) {
+                    parts.push(sel.value + ':' + qty + ':' + price);
+                }
+            });
+            document.getElementById('itemsInput').value = parts.join(';');
+        });
+    </script>
+</section>
+</body>
+</html>

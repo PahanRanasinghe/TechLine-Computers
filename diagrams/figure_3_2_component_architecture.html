@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Figure 3.2: Component Architecture Diagram</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .diagram { width: 780px; }
+        .title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+        .caption {
+            text-align: center;
+            font-size: 11px;
+            font-style: italic;
+            color: #555;
+            margin-top: 18px;
+        }
+        .section-label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #555;
+            text-align: center;
+            margin: 16px 0 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Module boxes */
+        .modules-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .module {
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .module-name {
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .module-owner {
+            font-size: 8px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+        .module-components {
+            font-size: 10px;
+            color: #444;
+            line-height: 1.7;
+        }
+        .comp-group {
+            font-weight: bold;
+            color: #666;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Module colors */
+        .m-inventory    { border-color: #1565C0; background: #E3F2FD; }
+        .m-inventory .module-name  { color: #1565C0; }
+        .m-inventory .module-owner { background: #1565C0; }
+
+        .m-sales        { border-color: #E65100; background: #FFF3E0; }
+        .m-sales .module-name  { color: #E65100; }
+        .m-sales .module-owner { background: #E65100; }
+
+        .m-warranty     { border-color: #2E7D32; background: #E8F5E9; }
+        .m-warranty .module-name  { color: #2E7D32; }
+        .m-warranty .module-owner { background: #2E7D32; }
+
+        .m-supplier     { border-color: #6A1B9A; background: #F3E5F5; }
+        .m-supplier .module-name  { color: #6A1B9A; }
+        .m-supplier .module-owner { background: #6A1B9A; }
+
+        /* Cross-cutting services */
+        .cross-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .cross {
+            border: 2px dashed #C62828;
+            border-radius: 8px;
+            padding: 12px 16px;
+            background: #FFEBEE;
+            text-align: center;
+        }
+        .cross .module-name { color: #C62828; font-size: 12px; }
+        .cross .module-components { font-size: 10px; color: #B71C1C; }
+
+        /* Interaction arrows section */
+        .interactions {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 14px 20px;
+            margin-top: 16px;
+            background: #FAFAFA;
+        }
+        .interactions-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .interaction {
+            font-size: 10px;
+            color: #444;
+            padding: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .int-arrow {
+            color: #999;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        .int-from {
+            font-weight: bold;
+            min-width: 80px;
+        }
+        .int-desc { color: #666; }
+
+        /* Color tags for interaction labels */
+        .tag-inv { color: #1565C0; }
+        .tag-sal { color: #E65100; }
+        .tag-war { color: #2E7D32; }
+        .tag-sup { color: #6A1B9A; }
+        .tag-cross { color: #C62828; }
+    </style>
+</head>
+<body>
+
+<div class="diagram">
+    <div class="title">Figure 3.2: Component Architecture Diagram</div>
+
+    <div class="section-label">Functional Modules</div>
+
+    <!-- Row 1: Inventory + Sales -->
+    <div class="modules-row">
+        <div class="module m-inventory">
+            <div class="module-header">
+                <span class="module-name">Inventory Management</span>
+                <span class="module-owner">IT24100247</span>
+            </div>
+            <div class="module-components">
+                <span class="comp-group">Entities:</span> Product, Category, SearchHistory<br>
+                <span class="comp-group">Services:</span> ProductService, CategoryService, SearchHistoryService<br>
+                <span class="comp-group">Controllers:</span> InventoryController<br>
+                <span class="comp-group">Views:</span> inventory/*.html (5 templates)
+            </div>
+        </div>
+
+        <div class="module m-sales">
+            <div class="module-header">
+                <span class="module-name">Order & Sales Handling</span>
+                <span class="module-owner">IT24101792</span>
+            </div>
+            <div class="module-components">
+                <span class="comp-group">Entities:</span> Sale, SaleItem, Customer, Cart, CartItem<br>
+                <span class="comp-group">Services:</span> SaleService, CustomerService, InvoicePdfService<br>
+                <span class="comp-group">Controllers:</span> SalesController, CartController, StoreController, OrderController<br>
+                <span class="comp-group">Views:</span> sales/*.html (8 templates), store.html, checkout.html
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: Warranty + Supplier -->
+    <div class="modules-row" style="margin-top:12px;">
+        <div class="module m-warranty">
+            <div class="module-header">
+                <span class="module-name">Warranty & Service Tracking</span>
+                <span class="module-owner">IT24104295</span>
+            </div>
+            <div class="module-components">
+                <span class="comp-group">Entities:</span> WarrantyClaim, ServiceTicket, Notification<br>
+                <span class="comp-group">Services:</span> WarrantyClaimService, ServiceTicketService, NotificationService<br>
+                <span class="comp-group">Controllers:</span> WarrantyController, CustomerWarrantyController, NotificationController<br>
+                <span class="comp-group">Views:</span> warranty/*.html (7 templates), notifications.html
+            </div>
+        </div>
+
+        <div class="module m-supplier">
+            <div class="module-header">
+                <span class="module-name">Supplier & Procurement</span>
+                <span class="module-owner">IT24100644</span>
+            </div>
+            <div class="module-components">
+                <span class="comp-group">Entities:</span> Supplier, SupplierProduct, PurchaseOrder, PurchaseOrderItem, SupplierPayment<br>
+                <span class="comp-group">Services:</span> SupplierService, PurchaseOrderService, SupplierPaymentService<br>
+                <span class="comp-group">Controllers:</span> SupplierController, ProcurementController<br>
+                <span class="comp-group">Views:</span> suppliers/*.html (8), procurement/*.html (1)
+            </div>
+        </div>
+    </div>
+
+    <div class="section-label">Cross-Cutting Services</div>
+
+    <!-- Cross-cutting -->
+    <div class="cross-row">
+        <div class="cross">
+            <div class="module-name">✉ Email Service</div>
+            <div class="module-components" style="margin-top:4px;">
+                EmailService.java — HTML emails for order confirmations,<br>
+                warranty claim approvals/rejections, ticket status updates
+            </div>
+        </div>
+        <div class="cross">
+            <div class="module-name">🔐 Security & Authentication</div>
+            <div class="module-components" style="margin-top:4px;">
+                SecurityConfig, CustomAuthenticationSuccessHandler,<br>
+                CustomUserDetailsService, AppUser entity, LoginController
+            </div>
+        </div>
+    </div>
+
+    <!-- Inter-module interactions -->
+    <div class="interactions">
+        <div class="interactions-title">Inter-Module Interactions</div>
+        <div class="interaction">
+            <span class="int-from tag-sal">Sales</span>
+            <span class="int-arrow">→</span>
+            <span class="int-from tag-inv">Inventory</span>
+            <span class="int-desc">— Stock auto-reduced when a sale is confirmed (Product.quantityInStock)</span>
+        </div>
+        <div class="interaction">
+            <span class="int-from tag-war">Warranty</span>
+            <span class="int-arrow">→</span>
+            <span class="int-from tag-sal">Sales</span>
+            <span class="int-desc">— WarrantyClaim links to SaleItem for purchase verification</span>
+        </div>
+        <div class="interaction">
+            <span class="int-from tag-sup">Supplier</span>
+            <span class="int-arrow">→</span>
+            <span class="int-from tag-inv">Inventory</span>
+            <span class="int-desc">— SupplierProduct references Product for price comparison</span>
+        </div>
+        <div class="interaction">
+            <span class="int-from tag-war">Warranty</span>
+            <span class="int-arrow">→</span>
+            <span class="int-from tag-cross">Email Service</span>
+            <span class="int-desc">— Sends claim approval/rejection and ticket update emails</span>
+        </div>
+        <div class="interaction">
+            <span class="int-from tag-sal">Sales</span>
+            <span class="int-arrow">→</span>
+            <span class="int-from tag-cross">Email Service</span>
+            <span class="int-desc">— Sends order confirmation email to customer</span>
+        </div>
+        <div class="interaction">
+            <span class="int-from" style="color:#555;">All Modules</span>
+            <span class="int-arrow">→</span>
+            <span class="int-from tag-cross">Security</span>
+            <span class="int-desc">— Role-based access control (ADMIN / USER) enforced on all routes</span>
+        </div>
+    </div>
+
+    <div class="caption">Figure 3.2: Component Architecture Diagram — Four Functional Modules and Cross-Cutting Services</div>
+</div>
+
+</body>
+</html>

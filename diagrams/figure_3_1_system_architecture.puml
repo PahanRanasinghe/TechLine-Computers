@@ -1,0 +1,162 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam RoundCorner 10
+skinparam PackageBorderThickness 2
+
+title **Figure 3.1: System Architecture Diagram**\nWeb-based Computer Spare Parts Management System
+
+skinparam package {
+    BackgroundColor<<client>> #E3F2FD
+    BorderColor<<client>> #1565C0
+    BackgroundColor<<presentation>> #FFF3E0
+    BorderColor<<presentation>> #E65100
+    BackgroundColor<<service>> #E8F5E9
+    BorderColor<<service>> #2E7D32
+    BackgroundColor<<repository>> #F3E5F5
+    BorderColor<<repository>> #6A1B9A
+    BackgroundColor<<database>> #FFEBEE
+    BorderColor<<database>> #C62828
+}
+
+package "Client Layer" <<client>> {
+    [Web Browser\n(Chrome / Firefox)] as browser
+    note right of browser
+        Users access the system
+        via standard web browsers.
+        No client-side installation
+        required.
+    end note
+}
+
+package "Presentation Layer (Controllers + Views)" <<presentation>> {
+    package "Controllers (12 classes)" {
+        [HomeController] as hc
+        [InventoryController] as ic
+        [SalesController] as sc
+        [CartController] as cc
+        [WarrantyController] as wc
+        [CustomerWarrantyController] as cwc
+        [SupplierController] as suc
+        [ProcurementController] as pc
+        [LoginController] as lc
+        [NotificationController] as nc
+        [OrderController] as oc
+        [StoreController] as stc
+    }
+
+    package "Thymeleaf Templates (34 HTML files)" {
+        [layout.html\n(Shared Layout)] as layout
+        [inventory/*.html\n(5 templates)] as invt
+        [sales/*.html\n(8 templates)] as salt
+        [warranty/*.html\n(7 templates)] as wart
+        [suppliers/*.html\n(8 templates)] as supt
+        [Other pages\n(login, register, store,\nadmin-dashboard, etc.)] as othert
+    }
+}
+
+package "Business Logic Layer (Services — 14 classes)" <<service>> {
+    [ProductService] as ps
+    [CategoryService] as cats
+    [SaleService] as ss
+    [CustomerService] as cs
+    [InvoicePdfService] as ips
+    [WarrantyClaimService] as wcs
+    [ServiceTicketService] as sts
+    [SupplierService] as sus
+    [PurchaseOrderService] as pos
+    [SupplierPaymentService] as sps
+    [EmailService] as es
+    [NotificationService] as ns
+    [SearchHistoryService] as shs
+    [CustomUserDetailsService] as cuds
+}
+
+package "Data Access Layer (Repositories — 14 interfaces)" <<repository>> {
+    [ProductRepository] as pr
+    [CategoryRepository] as catr
+    [SaleRepository] as sr
+    [SaleItemRepository] as sir
+    [CustomerRepository] as cr
+    [WarrantyClaimRepository] as wcr
+    [ServiceTicketRepository] as str
+    [SupplierRepository] as sur
+    [SupplierProductRepository] as spr
+    [PurchaseOrderRepository] as por
+    [SupplierPaymentRepository] as sppr
+    [NotificationRepository] as nr
+    [SearchHistoryRepository] as shr
+    [UserRepository] as ur
+}
+
+package "Database Layer" <<database>> {
+    database "MySQL 8.x\ntechline_spare_parts_db\n(15 tables)" as db
+}
+
+' ─── Connections ───
+browser -down-> hc : HTTP\nRequests
+browser -down-> ic
+browser -down-> sc
+browser -down-> wc
+browser -down-> suc
+browser -down-> lc
+
+hc -down-> layout
+ic -down-> invt
+sc -down-> salt
+wc -down-> wart
+suc -down-> supt
+lc -down-> othert
+
+ic -down-> ps
+ic -down-> cats
+sc -down-> ss
+sc -down-> cs
+cc -down-> ss
+wc -down-> wcs
+wc -down-> sts
+suc -down-> sus
+suc -down-> pos
+pc -down-> sus
+nc -down-> ns
+lc -down-> cuds
+
+ps -down-> pr
+cats -down-> catr
+ss -down-> sr
+ss -down-> sir
+cs -down-> cr
+wcs -down-> wcr
+sts -down-> str
+sus -down-> sur
+pos -down-> por
+sps -down-> sppr
+ns -down-> nr
+shs -down-> shr
+cuds -down-> ur
+
+pr -down-> db
+catr -down-> db
+sr -down-> db
+cr -down-> db
+wcr -down-> db
+str -down-> db
+sur -down-> db
+por -down-> db
+nr -down-> db
+ur -down-> db
+
+legend right
+  |= Layer |= Technology |= Count |
+  | Presentation | Spring MVC + Thymeleaf | 12 Controllers, 34 Templates |
+  | Business Logic | Spring Service | 14 Services |
+  | Data Access | Spring Data JPA | 14 Repositories |
+  | Database | MySQL + Hibernate ORM | 15 Tables |
+endlegend
+
+@enduml

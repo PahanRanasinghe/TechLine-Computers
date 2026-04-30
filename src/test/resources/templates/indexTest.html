@@ -1,0 +1,236 @@
+<!--
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLine Computers - Spare Parts Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .company-name {
+            color: #2a5298;
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1em;
+            margin-top: 5px;
+        }
+
+        /* Status Box Styling */
+        .status-box {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.3);
+        }
+
+        .status-box h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Module Grid Styling */
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            /* Removed underline from links */
+            display: block;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .module-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .module-card h4 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .module-card .member-name {
+            font-size: 0.9em;
+            margin: 5px 0;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .module-card .member-id {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">🖥️</div>
+            <div class="company-name">TechLine Computers (Pvt) Ltd</div>
+            <h1>Providing All Kinds of Spare Parts Across Sri Lanka</h1>
+            <div style="margin-top: 25px; display: flex; justify-content: center; gap: 20px;">
+                <a th:href="@{/login}"
+                    style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; font-size: 1.1em; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3); transition: transform 0.2s;">Sign
+                    In</a>
+                <a th:href="@{/register}"
+                    style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; font-size: 1.1em; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 5px 15px rgba(17, 153, 142, 0.3); transition: transform 0.2s;">Sign
+                    Up</a>
+            </div>
+        </div>
+
+        <div class="status-box">
+            <div class="status-item">
+                <strong>Established in 2025 in Sri Lanka, TechLine Computers is striving to become one of the leading
+                    retailers for branded & customizable computers and related products in today’s market.</strong>
+            </div>
+            <div class="status-item">
+                <strong>Whether you're building your own gaming PC or hoping to upgrade the computer you have for your
+                    desired purpose,
+                    TechLine Computer Solutions has the ability to offer you the ideal solution that will meet your
+                    expectations.</strong>
+            </div>
+            <div class="status-item">
+                <strong>With the latest computer accessories brought from the top-grade brands all over the world,
+                    we promise you on delivering the best available options for your dream gaming rig.</strong>
+            </div>
+        </div>
+
+
+        <div class="footer">
+            <p><strong>TechLine Computers (Pvt) Ltd</strong></p>
+            <p>Developed By IT_ITP_17</p>
+            <p>© 2026 | Faculty of Computing | SLIIT</p>
+            <p>Java 21 | Spring Boot 4.0.3 | MySQL 8.0 </p>
+        </div>
+    </div>
+
+</body>
+
+</html>-->

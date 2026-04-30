@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TechLine Computers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7f6;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Reuse Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .checkout-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #f0f4f8;
+            padding-bottom: 10px;
+        }
+
+        /* Billing Section */
+        .detail-group {
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+            width: 140px;
+            display: inline-block;
+        }
+
+        .delivery-methods {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            margin-top: 5px;
+        }
+
+        .radio-label-text {
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .radio-subtext {
+            font-size: 0.85em;
+            color: #777;
+            display: block;
+        }
+
+        /* Order Summary Section */
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .order-item-row td {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-name {
+            font-weight: 500;
+            font-size: 0.9em;
+            color: #2a5298;
+        }
+
+        .price-col {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.95em;
+        }
+
+        .total-row {
+            border-top: 2px solid #1e3c72;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #11998e;
+        }
+
+        /* Payment Section */
+        .payment-methods {
+            display: flex;
+            justify-content: space-around;
+            background: #1e3c72;
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1em;
+        }
+
+        .btn-order {
+            background: #00e676;
+            color: #004d40;
+        }
+
+        .btn-order:hover {
+            background: #00c853;
+        }
+
+        .btn-change {
+            background: #ff9800;
+            color: white;
+        }
+
+        .btn-change:hover {
+            background: #f57c00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/cart" class="navbar-brand">🖥️ TechLine Computers - Checkout</a>
+    </nav>
+
+    <form class="checkout-container" th:action="@{/cart/pay}" method="post">
+        <div class="card">
+            <h2>Your Billing Details</h2>
+            <div class="detail-group">
+                <span class="detail-label">Name :</span> <strong th:text="${customer.name}">Pahan Ranasinghe</strong>
+            </div>
+            <div class="detail-group">
+                <span class="detail-label">Contact Number :</span> <span
+                    th:text="${customer.phone != null and customer.phone != '' ? customer.phone : 'Not provided'}">0760546316</span>
+            </div>
+            <div class="detail-group">
+                <span class="detail-label">Email :</span> <span
+                    th:text="${customer.email}">it24100644@my.sliit.lk</span>
+            </div>
+            <div class="detail-group">
+                <span class="detail-label">Billing Address :</span> <span
+                    th:text="${customer.address != null and customer.address != '' ? customer.address : 'Not provided'}">247/64,
+                    Deegala Estate, Jalthara, Ranala</span>
+            </div>
+
+            <div class="delivery-methods">
+                <h3 style="font-size: 1em; margin-bottom: 15px;">Preferred Delivery Method</h3>
+
+                <label class="radio-option">
+                    <input type="radio" name="delivery" value="Home Delivery" checked>
+                    <div>
+                        <span class="radio-label-text">Home Delivery</span>
+                        <span class="radio-subtext"
+                            th:text="'Shipping to - ' + (${customer.address != null and customer.address != '' ? customer.address : 'your address'})">Shipping
+                            to - 247/64, Deegala Estate, Jalthara, Ranala</span>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="delivery" value="Ship to a different address">
+                    <div>
+                        <span class="radio-label-text">Ship to a different address</span>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="delivery" value="Store Pickup">
+                    <div>
+                        <span class="radio-label-text">Store Pickup</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Your Order</h2>
+            <table class="order-table">
+                <tr class="order-item-row" th:each="item : ${cart.items}">
+                    <td class="item-name" th:text="${item.product.name} + ' x ' + ${item.quantity}">AMD Ryzen™ 5 3400G
+                    </td>
+                    <td class="price-col"
+                        th:text="${#numbers.formatDecimal(item.totalPrice, 1, 'COMMA', 2, 'POINT')} + ' LKR'">24,500 LKR
+                    </td>
+                </tr>
+            </table>
+
+            <div class="summary-row">
+                <span>Sub-total</span>
+                <span th:text="${#numbers.formatDecimal(cart.grandTotal, 1, 'COMMA', 2, 'POINT')} + ' LKR'">24,500.00
+                    LKR</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery Charges</span>
+                <span>400.00 LKR</span>
+            </div>
+            <div class="summary-row">
+                <span>Convenience Charge (Online only)</span>
+                <span>0.00 LKR</span>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span
+                    th:text="${#numbers.formatDecimal(cart.grandTotal + 400, 1, 'COMMA', 2, 'POINT')} + ' LKR'">24,900.00
+                    LKR</span>
+            </div>
+
+            <div class="payment-methods">
+                <label class="payment-option"><input type="radio" name="pay" value="Pay online"> Pay online</label>
+                <label class="payment-option"><input type="radio" name="pay" value="Bank Transfer" checked> Bank
+                    Transfer</label>
+                <label class="payment-option"><input type="radio" name="pay" value="KOKO"> KOKO</label>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-order">Pay Now</button>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

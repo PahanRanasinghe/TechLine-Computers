@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - TechLine Computers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #00d2ff;
+            --bg: #f4f7fa;
+            --text: #1e293b;
+            --text-muted: #648b7d;
+            --border: #94a3b8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header strong {
+            font-size: 1.3em;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            width: 95%;
+            margin: 30px auto;
+            flex: 1;
+        }
+
+        /* Page Header Row */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-header h1::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+            margin-top: 4px;
+        }
+
+        .unread-badge-large {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%);
+            color: white;
+            font-size: 0.55em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            border: none;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 60, 114, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-small {
+            padding: 6px 14px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-back {
+            background: #ffffff;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .btn-back:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+
+        /* Notification Card */
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .notification-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: white;
+            border-radius: 14px;
+            padding: 18px 22px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .notification-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .notification-card.unread {
+            border-left: 4px solid var(--secondary);
+            background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+        }
+
+        .notification-card.unread::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--secondary);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+
+        .notif-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+        }
+
+        .notif-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notif-message {
+            font-size: 0.93em;
+            color: var(--text);
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .notif-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.78em;
+            color: var(--text-muted);
+        }
+
+        .notif-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2em;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 0.9em;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85em;
+            padding: 30px 0;
+        }
+
+        @media (max-width: 600px) {
+            .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .notification-card { flex-direction: column; gap: 10px; }
+            .header { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header – adapts based on role -->
+<div class="header">
+    <strong>🖥️ TechLine Computers</strong>
+    <div class="nav-links">
+        <!-- Admin / CSR links -->
+        <span th:if="${isAdmin}">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/inventory}">Inventory</a>
+            <a th:href="@{/sales}">Sales</a>
+            <a th:href="@{/suppliers}">Suppliers</a>
+            <a th:href="@{/warranty}">Warranty &amp; Service</a>
+            <a th:href="@{/notifications}" style="background: rgba(255,255,255,0.15);">🔔 Notifications</a>
+        </span>
+        <!-- Customer links -->
+        <span th:unless="${isAdmin}">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/store}">Store</a>
+            <a th:href="@{/profile}">Profile</a>
+            <a th:href="@{/notifications}" style="background: rgba(255,255,255,0.15);">🔔 Notifications</a>
+        </span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            🔔 Notifications
+            <span th:if="${unreadCount > 0}" class="unread-badge-large"
+                  th:text="${unreadCount} + ' unread'">3 unread</span>
+        </h1>
+        <div style="display:flex; gap:10px;">
+            <form th:if="${unreadCount > 0}" th:action="@{/notifications/mark-all-read}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-outline btn-small">✓ Mark all as read</button>
+            </form>
+            <a th:href="${isAdmin} ? @{/warranty} : @{/profile}" class="btn btn-back btn-small">← Back</a>
+        </div>
+    </div>
+
+    <!-- Notification List -->
+    <div class="notification-list" th:if="${!#lists.isEmpty(notifications)}">
+
+        <div th:each="n : ${notifications}"
+             th:classappend="${!n.read} ? 'unread' : ''"
+             class="notification-card">
+
+            <div class="notif-icon">🔔</div>
+
+            <div class="notif-body">
+                <div class="notif-message" th:text="${n.message}">Notification message here</div>
+                <div class="notif-meta">
+                    <span th:text="${#temporals.format(n.createdAt, 'MMM dd, yyyy · hh:mm a')}">Mar 29, 2026 · 02:30 PM</span>
+                    <span th:if="${n.read}" style="color: var(--success);">✓ Read</span>
+                </div>
+            </div>
+
+            <div class="notif-actions">
+                <a th:if="${n.link != null}" th:href="${n.link}" class="btn btn-small">View</a>
+                <form th:unless="${n.read}" th:action="@{/notifications/{id}/read(id=${n.id})}" method="post">
+                    <button type="submit" class="btn btn-outline btn-small" title="Mark as read">✓</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div th:if="${#lists.isEmpty(notifications)}" class="empty-state">
+        <div class="icon">🔕</div>
+        <h3>No notifications yet</h3>
+        <p>You're all caught up! Notifications about your warranty claims and service tickets will appear here.</p>
+    </div>
+
+</div>
+
+<div class="footer">
+    <hr style="margin-bottom: 20px; border: 0.5px solid var(--border); width: 80%; margin-left: 10%;">
+    <p><strong>TechLine Computers (Pvt) Ltd</strong> | Faculty of Computing | SLIIT</p>
+    <p>© 2026 | Developed By IT_ITP_17</p>
+</div>
+
+</body>
+</html>

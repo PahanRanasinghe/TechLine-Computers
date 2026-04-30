@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - TechLine Computers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7f6;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .cart-table th {
+            text-align: left;
+            padding: 15px;
+            background: #f8f9fa;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .cart-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        .product-code {
+            font-size: 0.85em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .total-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: right;
+        }
+
+        .total-amount {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #11998e;
+            margin: 10px 0 20px 0;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .checkout-btn:hover {
+            opacity: 0.9;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+
+        .empty-cart h2 {
+            margin-bottom: 15px;
+            color: #1e3c72;
+        }
+
+        .error-alert {
+            background: #fce8e6;
+            color: #d93025;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #f28b82;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/store" class="navbar-brand">
+            <span>🖥️</span> TechLine Store
+        </a>
+        <a href="/store" class="nav-btn">← Continue Shopping</a>
+    </nav>
+
+    <div class="cart-container">
+
+        <div th:if="${param.error != null && param.error[0] == 'stock'}" class="error-alert">
+            ❌ We're sorry, but one or more items in your cart have run out of stock! Please review your items.
+        </div>
+
+        <div th:if="${param.error != null && param.error[0] == 'empty'}" class="error-alert">
+            ❌ Your cart is empty.
+        </div>
+
+        <h1>Your Shopping Cart</h1>
+
+        <div th:if="${#lists.isEmpty(cart.items)}" class="empty-cart">
+            <h2>Your cart is currently empty.</h2>
+            <p>Looks like you haven't added anything yet. <a href="/store" style="color: #11998e;">Start shopping!</a>
+            </p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(cart.items)}">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${cart.items}">
+                        <td>
+                            <div class="product-code" th:text="'#' + ${item.product.code}"></div>
+                            <strong th:text="${item.product.name}"></strong>
+                        </td>
+                        <td th:text="'Rs. ' + ${item.product.unitPrice}"></td>
+                        <td th:text="${item.quantity}"></td>
+                        <td style="font-weight: bold;" th:text="'Rs. ' + ${item.totalPrice}"></td>
+                        <td>
+                            <form th:action="@{/cart/remove}" method="post" style="margin: 0;">
+                                <input type="hidden" name="productId" th:value="${item.product.id}" />
+                                <button type="submit" style="background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#e74c3c'">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="total-box">
+                <div style="color: #666;">Grand Total</div>
+                <div class="total-amount" th:text="'Rs. ' + ${cart.grandTotal}"></div>
+
+                <form th:action="@{/cart/checkout}" method="get">
+                    <button type="submit" class="checkout-btn">Proceed to Checkout & Pay ➔</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

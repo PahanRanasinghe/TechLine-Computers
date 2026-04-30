@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <div class="form-container" style="max-width: 680px;">
+
+        <div class="form-header">
+            <h1>Update Service Ticket #<span th:text="${ticket.id}"></span></h1>
+            <a href="/warranty" class="btn btn-back">← Back to Dashboard</a>
+        </div>
+
+        <!-- Current state summary -->
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+            <p style="font-size:0.85em;color:#475569;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Current Details</p>
+            <p><strong>Customer:</strong> <span th:text="${ticket.customer != null ? ticket.customer.name : 'Unknown'}"></span></p>
+            <p style="margin-top:6px;"><strong>Description:</strong> <span th:text="${ticket.description}"></span></p>
+            <p style="margin-top:6px;"><strong>Current Status:</strong>
+                <span th:text="${ticket.status}" style="font-weight:600;color:var(--primary);"></span>
+            </p>
+        </div>
+
+        <form th:action="@{/warranty/tickets/{id}/update(id=${ticket.id})}" method="post">
+
+            <div class="form-group">
+                <label for="status">New Status</label>
+                <select id="status" name="status" required onchange="toggleFields(this.value)">
+                    <option th:value="OPEN"        th:selected="${ticket.status.toString() == 'OPEN'}">Open</option>
+                    <option th:value="IN_PROGRESS" th:selected="${ticket.status.toString() == 'IN_PROGRESS'}">In Progress</option>
+                    <option th:value="COMPLETED"   th:selected="${ticket.status.toString() == 'COMPLETED'}">Completed ✅</option>
+                    <option th:value="CANCELLED"   th:selected="${ticket.status.toString() == 'CANCELLED'}">Cancelled</option>
+                </select>
+                <span class="hint-text">An email will be sent to the customer on IN_PROGRESS, COMPLETED, or CANCELLED.</span>
+            </div>
+
+            <div class="form-group" id="dueDateGroup">
+                <label for="dueDate">Estimated Due Date (optional)</label>
+                <input type="date" id="dueDate" name="dueDate"
+                       th:value="${ticket.dueDate != null ? #temporals.format(ticket.dueDate, 'yyyy-MM-dd') : ''}">
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Internal Notes / Update Message (optional)</label>
+                <textarea id="notes" name="notes" rows="3"
+                          placeholder="Add any notes for this status update..."></textarea>
+            </div>
+
+            <hr>
+
+            <div class="form-actions">
+                <a href="/warranty" class="btn btn-back">Cancel</a>
+                <button type="submit" class="btn">Save Update</button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

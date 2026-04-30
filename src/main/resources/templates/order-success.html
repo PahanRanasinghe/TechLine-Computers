@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - TechLine Computers</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .success-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            background: #38ef7d;
+            color: white;
+            font-size: 50px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+        h1 { color: #1e3c72; margin-bottom: 10px; }
+        p { color: #666; line-height: 1.6; }
+        .order-id {
+            font-weight: bold;
+            color: #2a5298;
+            background: #f0f4f8;
+            padding: 5px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 15px 0;
+        }
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn {
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-download {
+            background: #1e3c72;
+            color: white;
+            border: none;
+        }
+        .btn-home {
+            background: transparent;
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+        }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="success-card">
+    <div class="checkmark">✓</div>
+    <h1>Payment Successful!</h1>
+    <p>Thank you for your purchase, <strong th:text="${sale.customer.name}"></strong>. Your high-performance gear is being prepared for shipment.</p>
+    
+    <div class="order-id" th:text="'Order ID: #TL-' + ${sale.id}">Order ID: #TL-88429</div>
+
+    <div class="btn-container">
+        <a th:href="@{/order/invoice/{id}(id=${sale.id})}" class="btn btn-download">📥 Download Invoice (PDF)</a>
+        <a href="/store" class="btn btn-home">Continue Shopping</a>
+    </div>
+</div>
+
+</body>
+</html>

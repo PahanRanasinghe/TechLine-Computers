@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Flow Diagram – TechLine Computers (IT_WD_ITP_17)</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fdfdfd; margin: 0; padding: 2rem; display: flex; flex-direction: column; align-items: center; color: #333; }
+    h1 { font-size: 1.4rem; font-weight: 600; color: #1a1a1a; margin-bottom: 0.3rem; }
+    h2 { font-size: 1.1rem; font-weight: 600; color: #1a1a1a; margin: 2.5rem 0 0.3rem; }
+    p.subtitle { font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; }
+    p.desc { font-size: 0.85rem; color: #888; margin-bottom: 1rem; }
+    .card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 960px; width: 100%; margin-bottom: 1rem; }
+    .th { font-size: 13px; font-weight: 700; fill: #1a1a1a; }
+    .ts { font-size: 11px; fill: #555; }
+    .tl { font-size: 10px; fill: #666; font-style: italic; }
+    .legend { display: flex; gap: 24px; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #555; }
+
+    /* External Entity - blue */
+    .ext rect { fill: #f0f7ff; stroke: #0078d4; stroke-width: 1.5; }
+    /* Process - amber */
+    .proc circle { fill: #fffcf0; stroke: #b47e00; stroke-width: 1.5; }
+    /* Data Store - green */
+    .ds rect { fill: #f3fbf3; stroke: #107c10; stroke-width: 1.5; }
+    .ds line { stroke: #107c10; stroke-width: 1.5; }
+
+    .flow { stroke: #888; stroke-width: 1.2; fill: none; }
+    .flow-dash { stroke: #bbb; stroke-width: 1; stroke-dasharray: 5 3; fill: none; }
+  </style>
+</head>
+<body>
+
+  <h1>Data Flow Diagram – TechLine Computers</h1>
+  <p class="subtitle">IT_WD_ITP_17 · Computer Spare Parts Management System</p>
+
+  <div class="legend">
+    <div class="legend-item"><svg width="20" height="16"><rect x="1" y="1" width="18" height="14" rx="2" fill="#f0f7ff" stroke="#0078d4" stroke-width="1.5"/></svg> External Entity</div>
+    <div class="legend-item"><svg width="20" height="16"><circle cx="10" cy="8" r="7" fill="#fffcf0" stroke="#b47e00" stroke-width="1.5"/></svg> Process</div>
+    <div class="legend-item"><svg width="22" height="16"><line x1="0" y1="4" x2="22" y2="4" stroke="#107c10" stroke-width="1.5"/><rect x="0" y="4" width="22" height="10" fill="#f3fbf3" stroke="#107c10" stroke-width="1"/></svg> Data Store</div>
+    <div class="legend-item"><svg width="30" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#888" stroke-width="1.2" marker-end="url(#a0)"/></svg> Data Flow</div>
+  </div>
+
+  <!-- ═══════════════ LEVEL 0 ═══════════════ -->
+  <h2>Level 0 – Context Diagram</h2>
+  <p class="desc">Shows the entire system as a single process with all external entities.</p>
+
+  <div class="card">
+    <svg width="100%" viewBox="0 0 900 480">
+      <defs>
+        <marker id="a0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#888"/></marker>
+      </defs>
+
+      <!-- External Entities -->
+      <g class="ext">
+        <!-- Customer -->
+        <rect x="30" y="30" width="180" height="65" rx="4"/>
+        <text class="th" x="40" y="52">Customer</text>
+        <text class="ts" x="40" y="67">• Browse &amp; purchase parts</text>
+        <text class="ts" x="40" y="80">• Submit warranty claims</text>
+
+        <!-- Admin / CSR -->
+        <rect x="30" y="310" width="180" height="65" rx="4"/>
+        <text class="th" x="40" y="332">Admin / CSR</text>
+        <text class="ts" x="40" y="347">• Manage inventory &amp; sales</text>
+        <text class="ts" x="40" y="360">• Review claims &amp; tickets</text>
+
+        <!-- Supplier -->
+        <rect x="690" y="30" width="180" height="65" rx="4"/>
+        <text class="th" x="700" y="52">Supplier</text>
+        <text class="ts" x="700" y="67">• Provide parts catalog</text>
+        <text class="ts" x="700" y="80">• Receive purchase orders</text>
+
+        <!-- Gemini AI -->
+        <rect x="690" y="220" width="180" height="55" rx="4"/>
+        <text class="th" x="700" y="242">Gemini AI API</text>
+        <text class="ts" x="700" y="257">• General hardware advice</text>
+
+        <!-- Email Server -->
+        <rect x="690" y="350" width="180" height="55" rx="4"/>
+        <text class="th" x="700" y="372">Email Server (SMTP)</text>
+        <text class="ts" x="700" y="387">• Transactional emails</text>
+      </g>
+
+      <!-- Central Process -->
+      <g class="proc">
+        <circle cx="450" cy="210" r="90"/>
+        <text class="th" x="450" y="216" text-anchor="middle">TechLine Computers</text>
+      </g>
+
+      <!-- Flows: Customer ↔ System -->
+      <line x1="210" y1="55" x2="362" y2="170" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="245" y="96">Browse / Search / Order</text>
+
+      <line x1="370" y1="190" x2="210" y2="80" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="245" y="150">Catalog / Confirmation / Notifications</text>
+
+      <!-- Flows: Admin ↔ System -->
+      <line x1="210" y1="340" x2="370" y2="260" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="230" y="310">Manage Inventory / Sales / Suppliers / Claims</text>
+
+      <line x1="380" y1="280" x2="210" y2="355" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="240" y="340">Reports / Dashboards / Alerts</text>
+
+      <!-- Flows: Supplier ↔ System -->
+      <line x1="690" y1="60" x2="538" y2="175" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="600" y="96">Product Catalog &amp; Pricing</text>
+
+      <line x1="530" y1="165" x2="690" y2="75" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="590" y="140">Purchase Orders</text>
+
+      <!-- Flows: Gemini AI ↔ System -->
+      <line x1="540" y1="215" x2="690" y2="240" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="580" y="218">Chat Query</text>
+
+      <line x1="690" y1="255" x2="540" y2="230" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="595" y="252">AI Response</text>
+
+      <!-- Flow: System → Email -->
+      <line x1="530" y1="260" x2="690" y2="365" class="flow" marker-end="url(#a0)"/>
+      <text class="tl" x="570" y="320">Order / Warranty / Ticket Emails</text>
+    </svg>
+  </div>
+
+  <!-- ═══════════════ LEVEL 1 ═══════════════ -->
+  <h2>Level 1 – Detailed Data Flow Diagram</h2>
+  <p class="desc">Decomposes the system into nine core processes with data stores.</p>
+
+  <div class="card">
+    <svg width="100%" viewBox="0 0 960 820">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#888"/></marker>
+        <marker id="a1g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#107c10"/></marker>
+      </defs>
+
+      <!-- ── External Entities ── -->
+      <g class="ext">
+        <rect x="20" y="20" width="140" height="50" rx="4"/>
+        <text class="th" x="30" y="42">Customer</text>
+        <text class="ts" x="30" y="56">End User</text>
+
+        <rect x="20" y="360" width="140" height="50" rx="4"/>
+        <text class="th" x="30" y="382">Admin / CSR</text>
+        <text class="ts" x="30" y="396">Staff</text>
+
+        <rect x="20" y="620" width="140" height="50" rx="4"/>
+        <text class="th" x="30" y="642">Supplier</text>
+        <text class="ts" x="30" y="656">External Vendor</text>
+
+        <rect x="800" y="20" width="140" height="50" rx="4"/>
+        <text class="th" x="810" y="42">Gemini AI API</text>
+        <text class="ts" x="810" y="56">External Service</text>
+
+        <rect x="800" y="620" width="140" height="50" rx="4"/>
+        <text class="th" x="810" y="642">Email Server</text>
+        <text class="ts" x="810" y="656">SMTP</text>
+      </g>
+
+      <!-- ── Processes ── -->
+      <g class="proc">
+        <!-- P1: Auth -->
+        <circle cx="280" cy="45" r="38"/>
+        <text class="th" x="280" y="40" text-anchor="middle">1.0</text>
+        <text class="ts" x="280" y="54" text-anchor="middle">Authentication</text>
+
+        <!-- P2: Store & Catalog -->
+        <circle cx="470" cy="45" r="38"/>
+        <text class="th" x="470" y="38" text-anchor="middle">2.0</text>
+        <text class="ts" x="470" y="50" text-anchor="middle">Store &amp;</text>
+        <text class="ts" x="470" y="62" text-anchor="middle">Catalog</text>
+
+        <!-- P3: Chatbot -->
+        <circle cx="660" cy="45" r="38"/>
+        <text class="th" x="660" y="40" text-anchor="middle">3.0</text>
+        <text class="ts" x="660" y="54" text-anchor="middle">Chatbot</text>
+
+        <!-- P4: Cart & Checkout -->
+        <circle cx="280" cy="200" r="38"/>
+        <text class="th" x="280" y="193" text-anchor="middle">4.0</text>
+        <text class="ts" x="280" y="205" text-anchor="middle">Cart &amp;</text>
+        <text class="ts" x="280" y="217" text-anchor="middle">Checkout</text>
+
+        <!-- P5: Sales Management -->
+        <circle cx="470" cy="200" r="38"/>
+        <text class="th" x="470" y="193" text-anchor="middle">5.0</text>
+        <text class="ts" x="470" y="205" text-anchor="middle">Sales</text>
+        <text class="ts" x="470" y="217" text-anchor="middle">Management</text>
+
+        <!-- P6: Notifications -->
+        <circle cx="660" cy="200" r="38"/>
+        <text class="th" x="660" y="195" text-anchor="middle">6.0</text>
+        <text class="ts" x="660" y="207" text-anchor="middle">Notifications</text>
+
+        <!-- P7: Inventory -->
+        <circle cx="280" cy="385" r="38"/>
+        <text class="th" x="280" y="378" text-anchor="middle">7.0</text>
+        <text class="ts" x="280" y="390" text-anchor="middle">Inventory</text>
+        <text class="ts" x="280" y="402" text-anchor="middle">Management</text>
+
+        <!-- P8: Warranty & Service -->
+        <circle cx="470" cy="385" r="38"/>
+        <text class="th" x="470" y="378" text-anchor="middle">8.0</text>
+        <text class="ts" x="470" y="390" text-anchor="middle">Warranty &amp;</text>
+        <text class="ts" x="470" y="402" text-anchor="middle">Service</text>
+
+        <!-- P9: Supplier & Procurement -->
+        <circle cx="660" cy="385" r="38"/>
+        <text class="th" x="660" y="378" text-anchor="middle">9.0</text>
+        <text class="ts" x="660" y="390" text-anchor="middle">Supplier &amp;</text>
+        <text class="ts" x="660" y="402" text-anchor="middle">Procurement</text>
+      </g>
+
+      <!-- ── Data Stores ── -->
+      <g class="ds">
+        <!-- D1: app_users -->
+        <line x1="200" y1="120" x2="380" y2="120"/>
+        <rect x="200" y="120" width="180" height="28" rx="0"/>
+        <text class="th" x="210" y="138" style="fill:#107c10">D1</text>
+        <text class="ts" x="240" y="138">app_users</text>
+
+        <!-- D2: products -->
+        <line x1="200" y1="500" x2="400" y2="500"/>
+        <rect x="200" y="500" width="200" height="28" rx="0"/>
+        <text class="th" x="210" y="518" style="fill:#107c10">D2</text>
+        <text class="ts" x="240" y="518">products / categories</text>
+
+        <!-- D3: customers -->
+        <line x1="200" y1="550" x2="400" y2="550"/>
+        <rect x="200" y="550" width="200" height="28" rx="0"/>
+        <text class="th" x="210" y="568" style="fill:#107c10">D3</text>
+        <text class="ts" x="240" y="568">customers</text>
+
+        <!-- D4: sales / sale_items -->
+        <line x1="440" y1="500" x2="660" y2="500"/>
+        <rect x="440" y="500" width="220" height="28" rx="0"/>
+        <text class="th" x="450" y="518" style="fill:#107c10">D4</text>
+        <text class="ts" x="475" y="518">sales / sale_items</text>
+
+        <!-- D5: suppliers / purchase_orders -->
+        <line x1="440" y1="550" x2="660" y2="550"/>
+        <rect x="440" y="550" width="220" height="28" rx="0"/>
+        <text class="th" x="450" y="568" style="fill:#107c10">D5</text>
+        <text class="ts" x="475" y="568">suppliers / purchase_orders</text>
+
+        <!-- D6: warranty_claims / service_tickets -->
+        <line x1="440" y1="600" x2="700" y2="600"/>
+        <rect x="440" y="600" width="260" height="28" rx="0"/>
+        <text class="th" x="450" y="618" style="fill:#107c10">D6</text>
+        <text class="ts" x="475" y="618">warranty_claims / service_tickets</text>
+
+        <!-- D7: notifications -->
+        <line x1="720" y1="500" x2="900" y2="500"/>
+        <rect x="720" y="500" width="180" height="28" rx="0"/>
+        <text class="th" x="730" y="518" style="fill:#107c10">D7</text>
+        <text class="ts" x="760" y="518">notifications</text>
+
+        <!-- D8: search_history -->
+        <line x1="200" y1="600" x2="400" y2="600"/>
+        <rect x="200" y="600" width="200" height="28" rx="0"/>
+        <text class="th" x="210" y="618" style="fill:#107c10">D8</text>
+        <text class="ts" x="240" y="618">search_history</text>
+      </g>
+
+      <!-- ══════════ DATA FLOWS ══════════ -->
+
+      <!-- Customer → P1 (Login/Register) -->
+      <line x1="160" y1="38" x2="242" y2="40" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="175" y="30">Login / Register</text>
+
+      <!-- Customer → P2 (Browse) -->
+      <line x1="150" y1="60" x2="432" y2="48" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="250" y="75">Browse / Search Products</text>
+
+      <!-- Customer → P4 (Add to Cart) -->
+      <line x1="140" y1="70" x2="250" y2="172" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="155" y="130">Add to Cart / Checkout</text>
+
+      <!-- P4 → Customer (Order Confirmation) -->
+      <line x1="260" y1="165" x2="130" y2="62" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="155" y="107">Order Confirmation</text>
+
+      <!-- Customer → P8 (Submit Claim) -->
+      <path d="M90,70 Q90,280 440,365" class="flow" fill="none" marker-end="url(#a1)"/>
+      <text class="tl" x="95" y="230">Submit Warranty Claim / Service Ticket</text>
+
+      <!-- Customer → P3 (Chat) -->
+      <line x1="140" y1="28" x2="622" y2="40" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="480" y="22">Chat Message</text>
+
+      <!-- P3 → Gemini AI -->
+      <line x1="698" y1="42" x2="800" y2="42" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="720" y="35">AI Query</text>
+
+      <!-- Gemini AI → P3 -->
+      <line x1="800" y1="52" x2="698" y2="50" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="720" y="62">AI Response</text>
+
+      <!-- Admin → P7 -->
+      <line x1="160" y1="380" x2="242" y2="382" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="170" y="373">Manage Inventory</text>
+
+      <!-- Admin → P5 -->
+      <line x1="160" y1="370" x2="435" y2="210" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="250" y="275">Manage Sales / Reports</text>
+
+      <!-- Admin → P8 -->
+      <line x1="160" y1="395" x2="432" y2="390" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="250" y="410">Review Claims &amp; Tickets</text>
+
+      <!-- Admin → P9 -->
+      <line x1="160" y1="405" x2="622" y2="390" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="370" y="415">Manage Suppliers / POs</text>
+
+      <!-- Supplier → P9 -->
+      <line x1="140" y1="645" x2="640" y2="420" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="320" y="560">Product Catalog &amp; Pricing</text>
+
+      <!-- P9 → Supplier -->
+      <line x1="650" y1="423" x2="155" y2="650" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="420" y="570">Purchase Orders</text>
+
+      <!-- P4 → P5 (New Sale) -->
+      <line x1="318" y1="200" x2="432" y2="200" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="345" y="194">New Sale</text>
+
+      <!-- P8 → P6 (Notify User) -->
+      <line x1="508" y1="385" x2="622" y2="220" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="540" y="300">Notify User</text>
+
+      <!-- P4 → Email (Order Email) -->
+      <path d="M310,225 Q820,300 860,620" class="flow" fill="none" marker-end="url(#a1)"/>
+      <text class="tl" x="750" y="400">Order Confirmation Email</text>
+
+      <!-- P8 → Email (Status Emails) -->
+      <line x1="508" y1="400" x2="820" y2="630" class="flow" marker-end="url(#a1)"/>
+      <text class="tl" x="620" y="530">Claim / Ticket Status Email</text>
+
+      <!-- ── Process ↔ Data Store flows ── -->
+      <!-- P1 ↔ D1 -->
+      <line x1="280" y1="83" x2="280" y2="120" class="flow-dash" marker-end="url(#a1)"/>
+
+      <!-- P2 ↔ D2 -->
+      <path d="M460,83 Q420,300 350,500" class="flow-dash" fill="none" marker-end="url(#a1)"/>
+
+      <!-- P4 ↔ D4 -->
+      <path d="M310,230 Q500,350 530,500" class="flow-dash" fill="none" marker-end="url(#a1)"/>
+
+      <!-- P4 ↔ D3 -->
+      <path d="M265,235 Q250,400 290,550" class="flow-dash" fill="none" marker-end="url(#a1)"/>
+
+      <!-- P5 ↔ D4 -->
+      <line x1="490" y1="238" x2="530" y2="500" class="flow-dash" marker-end="url(#a1)"/>
+
+      <!-- P6 ↔ D7 -->
+      <line x1="690" y1="230" x2="790" y2="500" class="flow-dash" marker-end="url(#a1)"/>
+
+      <!-- P7 ↔ D2 -->
+      <line x1="280" y1="423" x2="290" y2="500" class="flow-dash" marker-end="url(#a1)"/>
+
+      <!-- P7 ↔ D8 -->
+      <path d="M260,420 Q250,520 290,600" class="flow-dash" fill="none" marker-end="url(#a1)"/>
+
+      <!-- P8 ↔ D6 -->
+      <line x1="480" y1="423" x2="530" y2="600" class="flow-dash" marker-end="url(#a1)"/>
+
+      <!-- P9 ↔ D5 -->
+      <line x1="640" y1="420" x2="580" y2="550" class="flow-dash" marker-end="url(#a1)"/>
+
+      <!-- P3 ↔ D2 (product lookup) -->
+      <path d="M640,80 Q500,300 370,500" class="flow-dash" fill="none" marker-end="url(#a1)"/>
+
+      <!-- ── Description Table ── -->
+      <text x="20" y="690" style="font-size:13px;font-weight:700;fill:#1a1a1a">Process Descriptions:</text>
+
+      <text class="ts" x="20" y="710">1.0 Authentication — LoginController: handles user login, registration. Creates AppUser + Customer records. Spring Security session-based auth.</text>
+      <text class="ts" x="20" y="726">2.0 Store &amp; Catalog — StoreController, HomeController: product browsing, search, category filtering, product detail pages for customers.</text>
+      <text class="ts" x="20" y="742">3.0 Chatbot — ChatbotController: hybrid AI chatbot. Queries product DB for pricing/stock, falls back to Gemini AI for general hardware advice.</text>
+      <text class="ts" x="20" y="758">4.0 Cart &amp; Checkout — CartController: session-based shopping cart. Creates Sale via SaleService, deducts stock, triggers order confirmation email.</text>
+      <text class="ts" x="20" y="774">5.0 Sales Management — SalesController: admin CRUD for sales, daily reports, invoice PDF generation (InvoicePdfService), customer management.</text>
+      <text class="ts" x="20" y="790">6.0 Notifications — NotificationController: in-app notifications per user, unread count badge (AJAX), mark-as-read functionality.</text>
+      <text class="ts" x="20" y="806">7.0 Inventory Management — InventoryController: product/category CRUD, low-stock alerts, search history tracking, stock reports.</text>
+      <text class="ts" x="20" y="822">8.0 Warranty &amp; Service — WarrantyController, CustomerWarrantyController: warranty claims &amp; service tickets with status workflows + email notifications.</text>
+      <text class="ts" x="20" y="838">9.0 Supplier &amp; Procurement — SupplierController, ProcurementController: supplier CRUD, purchase orders, catalog pricing, payments, price comparison.</text>
+    </svg>
+  </div>
+
+</body>
+</html>

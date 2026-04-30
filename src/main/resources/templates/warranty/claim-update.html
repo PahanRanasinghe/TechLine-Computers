@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <div class="form-container" style="max-width: 680px;">
+
+        <div class="form-header">
+            <h1>Update Warranty Claim #<span th:text="${claim.id}"></span></h1>
+            <a href="/warranty" class="btn btn-back">← Back to Dashboard</a>
+        </div>
+
+        <!-- Current claim summary -->
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+            <p style="font-size:0.85em;color:#475569;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Claim Details</p>
+            <div class="form-grid">
+                <p><strong>Customer:</strong> <span th:text="${claim.customerName != null ? claim.customerName : '-'}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${claim.customerEmail != null ? claim.customerEmail : '-'}"></span></p>
+                <p><strong>Product:</strong> <span th:text="${claim.productCode != null ? claim.productCode : '-'}"></span></p>
+                <p><strong>Submitted:</strong> <span th:text="${claim.claimDate != null ? #temporals.format(claim.claimDate, 'yyyy-MM-dd') : '-'}"></span></p>
+            </div>
+            <p style="margin-top:10px;"><strong>Issue:</strong> <span th:text="${claim.issueDescription != null ? claim.issueDescription : (claim.notes != null ? claim.notes : '-')}"></span></p>
+            <p style="margin-top:6px;"><strong>Current Status:</strong>
+                <span th:text="${claim.status}" style="font-weight:600;color:var(--primary);"></span>
+            </p>
+        </div>
+
+        <form th:action="@{/warranty/claims/{id}/update(id=${claim.id})}" method="post">
+
+            <div class="form-group">
+                <label for="status">Decision / New Status</label>
+                <select id="status" name="status" required onchange="toggleClaimFields(this.value)">
+                    <option th:value="SUBMITTED"    th:selected="${claim.status.toString() == 'SUBMITTED'}">Submitted</option>
+                    <option th:value="UNDER_REVIEW" th:selected="${claim.status.toString() == 'UNDER_REVIEW'}">Under Review</option>
+                    <option th:value="APPROVED"     th:selected="${claim.status.toString() == 'APPROVED'}">Approved ✅ (email sent)</option>
+                    <option th:value="REJECTED"     th:selected="${claim.status.toString() == 'REJECTED'}">Rejected ❌ (email sent)</option>
+                    <option th:value="RESOLVED"     th:selected="${claim.status.toString() == 'RESOLVED'}">Resolved</option>
+                </select>
+            </div>
+
+            <!-- Shown only when APPROVED -->
+            <div class="form-group" id="finishDateGroup" style="display:none;">
+                <label for="estimatedFinishDate">Estimated Finish / Collection Date</label>
+                <input type="date" id="estimatedFinishDate" name="estimatedFinishDate"
+                       th:value="${claim.estimatedFinishDate}">
+                <span class="hint-text">This date will be included in the approval email to the customer.</span>
+            </div>
+
+            <!-- Shown only when REJECTED -->
+            <div class="form-group" id="rejectionGroup" style="display:none;">
+                <label for="rejectionReason">Reason for Rejection</label>
+                <textarea id="rejectionReason" name="rejectionReason" rows="3"
+                          th:text="${claim.rejectionReason}"
+                          placeholder="Explain why the claim is being rejected. This will be sent to the customer."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Internal Notes (not sent to customer)</label>
+                <textarea id="notes" name="notes" rows="2"
+                          th:text="${claim.notes}"
+                          placeholder="Optional internal remarks..."></textarea>
+            </div>
+
+            <hr>
+
+            <div class="form-actions">
+                <a href="/warranty" class="btn btn-back">Cancel</a>
+                <button type="submit" class="btn">Save Decision</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function toggleClaimFields(status) {
+            document.getElementById('finishDateGroup').style.display = (status === 'APPROVED') ? 'flex' : 'none';
+            document.getElementById('rejectionGroup').style.display  = (status === 'REJECTED') ? 'flex' : 'none';
+        }
+        // Run on page load
+        toggleClaimFields(document.getElementById('status').value);
+    </script>
+</section>
+</body>
+</html>

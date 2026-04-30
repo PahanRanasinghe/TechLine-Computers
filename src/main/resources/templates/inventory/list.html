@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <h1>Inventory Management</h1>
+
+    <div class="search-container">
+        <form method="get" action="/inventory" class="search-form">
+            <div class="search-bar-row">
+                <input type="text" name="search" th:value="${param.search}" placeholder="Search by name, code, specs...">
+                <button type="submit" class="btn">Search</button>
+            </div>
+
+            <div class="search-buttons-row">
+                <a href="/inventory" class="btn btn-back">Clear Filters</a>
+                <a href="/inventory?lowStockOnly=true" class="btn">Low Stock Only</a>
+                <a href="/inventory/report" class="btn">Stock Report</a>
+                <a href="/inventory/categories" class="btn">Categories</a>
+                <a href="/inventory/new" class="btn">Add Product</a>
+            </div>
+        </form>
+    </div>
+
+    <div th:if="${lowStockItems != null && !lowStockItems.isEmpty()}" class="alert alert-error" style="margin-bottom: 25px;">
+        <strong>Low stock alert:</strong> <span th:text="${#lists.size(lowStockItems)}">0</span> product(s) at or below minimum level.
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Min</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.code}">-</td>
+            <td th:text="${p.name}">-</td>
+            <td th:text="${p.category != null ? p.category.name : '-'}">-</td>
+            <td th:text="${p.unitPrice}">-</td>
+            <td th:text="${p.quantityInStock}" th:style="${p.lowStock} ? 'color: red; font-weight: bold'">-</td>
+            <td th:text="${p.minStockLevel}">-</td>
+            <td>
+                <div style="display: flex; gap: 8px;">
+                    <a th:href="@{/inventory/edit/{id}(id=${p.id})}" class="btn btn-small">Edit</a>
+                    <form th:action="@{/inventory/delete/{id}(id=${p.id})}" method="post" style="display: inline;">
+                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Delete this product?')">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(products)}" style="text-align: center; color: var(--text-muted); margin-top: 20px;">No products found.</p>
+</section>
+</body>
+</html>

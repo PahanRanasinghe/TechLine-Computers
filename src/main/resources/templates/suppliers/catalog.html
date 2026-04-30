@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <h1 th:text="${supplier.name} + ' - Catalog'">Supplier Catalog</h1>
+    <a href="/suppliers" class="btn">Back to Suppliers</a>
+
+    <div style="margin-top:20px; padding:20px; border:1px solid #ddd; border-radius:8px;">
+        <h3>Add Product to Catalog</h3>
+        <form th:action="@{/suppliers/{id}/catalog/add(id=${supplier.id})}" method="post" style="display:flex; gap:10px; align-items:flex-end;">
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Product</label>
+                <select name="productId" required>
+                    <option value="">-- Select --</option>
+                    <option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name} + ' (' + ${p.code} + ')'"></option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Price</label>
+                <input type="number" step="0.01" name="price" required style="width:100px;">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Supplier SKU (Optional)</label>
+                <input type="text" name="supplierCode">
+            </div>
+            <button type="submit" class="btn">Add</button>
+        </form>
+    </div>
+
+    <table style="margin-top:20px;">
+        <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Product Code</th>
+            <th>Supplier SKU</th>
+            <th>Supplier Price</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${catalog}">
+            <td th:text="${item.product.name}">-</td>
+            <td th:text="${item.product.code}">-</td>
+            <td th:text="${item.supplierProductCode}">-</td>
+            <td th:text="${#numbers.formatDecimal(item.supplierPrice, 1, 2)}">-</td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(catalog)}">No products in catalog yet.</p>
+</section>
+</body>
+</html>

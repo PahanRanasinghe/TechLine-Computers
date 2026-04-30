@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <div class="form-container" style="max-width: 900px;">
+
+        <!-- Page Header: CSR view — no create buttons -->
+        <div class="form-header">
+            <h1>Warranty &amp; Service Tracking</h1>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/warranty/tickets" class="btn btn-back">All Tickets</a>
+                <a href="/warranty/claims"  class="btn btn-back">All Claims</a>
+            </div>
+        </div>
+
+        <!-- Flash messages -->
+        <div th:if="${param.ticketUpdated}" class="alert alert-success" style="background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:8px;padding:12px 16px;margin-bottom:16px;">
+            ✅ Service ticket #<span th:text="${param.ticketUpdated}"></span> has been updated.
+        </div>
+        <div th:if="${param.claimUpdated}" class="alert alert-success" style="background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:8px;padding:12px 16px;margin-bottom:16px;">
+            ✅ Warranty claim #<span th:text="${param.claimUpdated}"></span> has been updated. Email sent if applicable.
+        </div>
+
+        <!-- Recent Service Tickets -->
+        <h2 style="font-size:1.1em;font-weight:600;color:var(--primary);margin-bottom:10px;margin-top:10px;">Recent Service Tickets</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${tickets}">
+                <td th:text="${t.id}">-</td>
+                <td th:text="${t.customer != null ? t.customer.name : '-'}">-</td>
+                <td th:text="${#strings.abbreviate(t.description, 50)}">-</td>
+                <td>
+                    <span th:text="${t.status}"
+                          th:classappend="${t.status != null and (t.status.toString() == 'COMPLETED' or t.status.toString() == 'CANCELLED')} ? 'badge badge-success' : 'badge badge-warning'">-</span>
+                </td>
+                <td>
+                    <a th:href="@{/warranty/tickets/{id}/update(id=${t.id})}" class="btn btn-small">Update</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(tickets)}">
+                <td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No service tickets found.</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <!-- Warranty Claims -->
+        <h2 style="font-size:1.1em;font-weight:600;color:var(--primary);margin-bottom:10px;">Warranty Claims</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${claims}">
+                <td th:text="${c.id}">-</td>
+                <td th:text="${c.customerName != null ? c.customerName : (c.serviceTicket != null and c.serviceTicket.customer != null ? c.serviceTicket.customer.name : '-')}">-</td>
+                <td th:text="${c.productCode != null ? c.productCode : '-'}">-</td>
+                <td th:text="${c.claimDate != null ? #temporals.format(c.claimDate, 'yyyy-MM-dd') : '-'}">-</td>
+                <td>
+                    <span th:text="${c.status}"
+                          th:classappend="${c.status != null and c.status.toString() == 'APPROVED'} ? 'badge badge-success' :
+                                         (${c.status != null and c.status.toString() == 'REJECTED'} ? 'badge badge-danger' : 'badge badge-warning')">-</span>
+                </td>
+                <td>
+                    <a th:href="@{/warranty/claims/{id}/update(id=${c.id})}" class="btn btn-small">Update</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(claims)}">
+                <td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No warranty claims found.</td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <style>
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        .badge-success {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+        .badge-warning {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+        .badge-danger {
+            background: #fff5f5;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+    </style>
+</section>
+</body>
+</html>

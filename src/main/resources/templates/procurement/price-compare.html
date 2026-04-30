@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section th:fragment="section">
+    <h1>Procurement & Price Comparison</h1>
+    <p>Select a product to compare prices across different suppliers.</p>
+
+    <form method="get" action="/procurement/price-compare" style="margin-bottom:20px;">
+        <select name="productId" onchange="this.form.submit()" style="padding: 10px; width: 300px;">
+            <option value="">-- Select Product --</option>
+            <option th:each="p : ${products}" 
+                    th:value="${p.id}" 
+                    th:text="${p.name} + ' (' + ${p.code} + ') - Stock: ' + ${p.quantityInStock}"
+                    th:selected="${selectedProduct != null and selectedProduct.id == p.id}"></option>
+        </select>
+    </form>
+
+    <div th:if="${selectedProduct != null}">
+        <h2>Comparing Prices for: <span th:text="${selectedProduct.name}"></span></h2>
+
+        <table style="margin-top:20px;">
+            <thead>
+            <tr>
+                <th>Supplier Name</th>
+                <th>Reliability Score</th>
+                <th>Supplier SKU</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="opt : ${supplierOptions}">
+                <td th:text="${opt.supplier.name}">-</td>
+                <td th:text="${opt.supplier.deliveryReliabilityScore != null ? opt.supplier.deliveryReliabilityScore : 'Not Rated'}">-</td>
+                <td th:text="${opt.supplierProductCode != null ? opt.supplierProductCode : '-'}">-</td>
+                <td th:text="${#numbers.formatDecimal(opt.supplierPrice, 1, 2)}" style="font-weight:bold; color:green;">-</td>
+                <td>
+                    <!-- Link to create PO specifically for this supplier -->
+                    <a th:href="@{/suppliers/orders/new(supplierId=${opt.supplier.id}, productId=${selectedProduct.id})}" class="btn btn-small">Create PO</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        
+        <p th:if="${#lists.isEmpty(supplierOptions)}" style="color:red; margin-top:10px;">
+            No suppliers have cataloged this item yet. 
+            <a href="/suppliers" class="btn btn-small">Manage Suppliers Catalog</a>
+        </p>
+    </div>
+</section>
+</body>
+</html>

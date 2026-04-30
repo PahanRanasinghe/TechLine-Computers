@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TechLine Computers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 8px rgba(42, 82, 152, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .field-error {
+            color: #c53030;
+            font-size: 0.78em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        input.invalid {
+            border-color: #e53e3e;
+            box-shadow: 0 0 6px rgba(229, 62, 62, 0.2);
+        }
+
+        .error-box {
+            background: #fff5f5;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            border: 1px solid #fed7d7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.8em;
+        }
+
+        .login-link {
+            display: block;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="logo">🖥️</div>
+        <h1>TechLine Computers</h1>
+        <p class="subtitle">Create Your Account</p>
+
+        <form th:action="@{/register}" method="post">
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="First Name" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Last Name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Email Address" required th:classappend="${param.emailError != null} ? 'invalid' : ''">
+                <span th:if="${param.emailError}" class="field-error" style="display: block;">⚠️ Email already in use.</span>
+            </div>
+            <div class="form-group">
+                <label for="address">Home Address</label>
+                <input type="text" id="address" name="address" placeholder="Home Address" required>
+            </div>
+            <div class="form-group">
+                <label for="contactNumber">Contact Number</label>
+                <input type="tel" id="contactNumber" name="contactNumber"
+                       placeholder="07XXXXXXXX"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       inputmode="numeric"
+                       required>
+                <span class="field-error" id="contactNumberError">⚠️ Contact number must be exactly 10 digits.</span>
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label for="role">Account Type</label>
+                <select id="role" name="role" required
+                    style="width: 100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 10px; font-size: 1em; outline: none; background: white; transition: all 0.3s ease;">
+                    <option value="USER">Standard User</option>
+                    <option value="INVENTORY_MANAGER">Inventory Manager</option>
+                    <option value="SALES_OFFICER">Sales Officer</option>
+                    <option value="PROCUREMENT_OFFICER">Procurement Officer</option>
+                    <option value="CUSTOMER_SERVICE_REP">Customer Service Representative</option>
+                </select>
+            </div>
+            <button type="submit" id="registerBtn">Sign Up</button>
+        </form>
+
+        <script>
+            (function () {
+                const phoneInput = document.getElementById('contactNumber');
+                const phoneError = document.getElementById('contactNumberError');
+                const form = document.querySelector('form');
+
+                function validatePhone() {
+                    const val = phoneInput.value.trim();
+                    const valid = /^[0-9]{10}$/.test(val);
+                    if (!valid) {
+                        phoneInput.classList.add('invalid');
+                        phoneError.style.display = 'block';
+                    } else {
+                        phoneInput.classList.remove('invalid');
+                        phoneError.style.display = 'none';
+                    }
+                    return valid;
+                }
+
+                // Only allow numeric key input
+                phoneInput.addEventListener('keypress', function (e) {
+                    if (!/[0-9]/.test(e.key)) e.preventDefault();
+                });
+
+                phoneInput.addEventListener('input', validatePhone);
+                phoneInput.addEventListener('blur', validatePhone);
+
+                form.addEventListener('submit', function (e) {
+                    if (!validatePhone()) {
+                        e.preventDefault();
+                        phoneInput.focus();
+                    }
+                });
+            })();
+        </script>
+
+        <div th:if="${param.error}" class="error-box">
+            <span>⚠️</span> Username already exists. Please choose a different one.
+        </div>
+
+        <a th:href="@{/login}" class="login-link">Already have an account? Sign In</a>
+
+        <div class="footer">
+            © 2026 TechLine Computers (Pvt) Ltd
+        </div>
+    </div>
+
+</body>
+
+</html>

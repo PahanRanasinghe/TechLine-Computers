@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Figure 3.1: System Architecture Diagram</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .diagram {
+            width: 700px;
+        }
+        .title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        /* Each layer box */
+        .layer {
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 14px 20px;
+            text-align: center;
+        }
+        .layer-label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .layer-detail {
+            font-size: 11px;
+            color: #444;
+        }
+        .layer-tech {
+            display: inline-block;
+            font-size: 9px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        /* Colors */
+        .l-client    { border-color: #1565C0; background: #E3F2FD; }
+        .l-client .layer-label { color: #1565C0; }
+        .l-client .layer-tech  { background: #1565C0; }
+
+        .l-present   { border-color: #E65100; background: #FFF3E0; }
+        .l-present .layer-label { color: #E65100; }
+        .l-present .layer-tech  { background: #E65100; }
+
+        .l-service   { border-color: #2E7D32; background: #E8F5E9; }
+        .l-service .layer-label { color: #2E7D32; }
+        .l-service .layer-tech  { background: #2E7D32; }
+
+        .l-repo      { border-color: #6A1B9A; background: #F3E5F5; }
+        .l-repo .layer-label { color: #6A1B9A; }
+        .l-repo .layer-tech  { background: #6A1B9A; }
+
+        .l-db        { border-color: #C62828; background: #FFEBEE; }
+        .l-db .layer-label { color: #C62828; }
+        .l-db .layer-tech  { background: #C62828; }
+
+        /* Arrow */
+        .arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 0;
+        }
+        .arrow-line {
+            width: 2px;
+            height: 12px;
+            background: #999;
+        }
+        .arrow-head {
+            width: 0; height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 7px solid #999;
+        }
+        .arrow-text {
+            font-size: 9px;
+            color: #777;
+            font-style: italic;
+            margin-top: 1px;
+        }
+
+        /* Caption */
+        .caption {
+            text-align: center;
+            font-size: 11px;
+            font-style: italic;
+            color: #555;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="diagram">
+    <div class="title">Figure 3.1: System Architecture Diagram — Layered MVC Architecture</div>
+
+    <!-- Client -->
+    <div class="layer l-client">
+        <div class="layer-label">Client Layer</div>
+        <div class="layer-detail">Web Browser (Chrome / Firefox / Edge)</div>
+        <span class="layer-tech">HTML / CSS / JavaScript</span>
+    </div>
+
+    <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+        <span class="arrow-text">HTTP Requests / HTML Responses</span>
+    </div>
+
+    <!-- Presentation -->
+    <div class="layer l-present">
+        <div class="layer-label">Presentation Layer</div>
+        <div class="layer-detail">12 Spring MVC Controllers &nbsp;|&nbsp; 34 Thymeleaf HTML Templates</div>
+        <div class="layer-detail" style="margin-top:4px; font-size:10px; color:#BF360C;">
+            HomeController &bull; InventoryController &bull; SalesController &bull; CartController &bull; WarrantyController<br>
+            CustomerWarrantyController &bull; SupplierController &bull; ProcurementController &bull; LoginController &bull; others
+        </div>
+        <span class="layer-tech">Spring MVC + Thymeleaf</span>
+    </div>
+
+    <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+        <span class="arrow-text">Method Calls</span>
+    </div>
+
+    <!-- Service -->
+    <div class="layer l-service">
+        <div class="layer-label">Business Logic Layer</div>
+        <div class="layer-detail">14 Service Classes — Business Rules &amp; Transaction Management</div>
+        <div class="layer-detail" style="margin-top:4px; font-size:10px; color:#1B5E20;">
+            ProductService &bull; SaleService &bull; WarrantyClaimService &bull; PurchaseOrderService<br>
+            EmailService &bull; NotificationService &bull; InvoicePdfService &bull; others
+        </div>
+        <span class="layer-tech">Spring Service</span>
+    </div>
+
+    <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+        <span class="arrow-text">JPA Method Calls</span>
+    </div>
+
+    <!-- Repository -->
+    <div class="layer l-repo">
+        <div class="layer-label">Data Access Layer</div>
+        <div class="layer-detail">14 Repository Interfaces — CRUD Operations via ORM</div>
+        <div class="layer-detail" style="margin-top:4px; font-size:10px; color:#4A148C;">
+            ProductRepository &bull; SaleRepository &bull; WarrantyClaimRepository &bull; SupplierRepository<br>
+            PurchaseOrderRepository &bull; NotificationRepository &bull; UserRepository &bull; others
+        </div>
+        <span class="layer-tech">Spring Data JPA</span>
+    </div>
+
+    <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+        <span class="arrow-text">JDBC / SQL (Hibernate ORM)</span>
+    </div>
+
+    <!-- Database -->
+    <div class="layer l-db">
+        <div class="layer-label">Database Layer</div>
+        <div class="layer-detail"><strong>techline_spare_parts_db</strong> &nbsp;—&nbsp; 15 Relational Tables &nbsp;|&nbsp; Hibernate Auto-DDL</div>
+        <span class="layer-tech">MySQL 8.x</span>
+    </div>
+
+    <div class="caption">Figure 3.1: Layered MVC Architecture of the TechLine Computers Spare Parts Management System</div>
+</div>
+
+</body>
+</html>

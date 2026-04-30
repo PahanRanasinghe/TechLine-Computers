@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product.name} + ' - TechLine Store'"></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7f6;
+            min-height: 100vh;
+        }
+
+        /* Navbar (matches store) */
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Product Details Layout */
+        .page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .product-main {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .product-image-container {
+            flex: 1;
+            min-width: 300px;
+            background: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            border-right: 1px solid #eee;
+        }
+
+        .product-image-placeholder {
+            font-size: 6rem;
+            opacity: 0.8;
+            filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .product-title {
+            font-size: 2.2em;
+            color: #1e3c72;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .product-code {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: #eef2f9;
+            color: #2a5298;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            width: fit-content;
+        }
+
+        .product-price {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #11998e;
+            margin: 10px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .product-price small {
+            font-size: 0.4em;
+            color: #666;
+        }
+
+        .stock-status {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .in-stock {
+            color: #2ecc71;
+        }
+
+        .out-of-stock {
+            color: #e74c3c;
+        }
+
+        .warranty-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            color: #8a6d00;
+        }
+
+        .specs-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .specs-list h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1em;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        /* Description Section */
+        .description-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .description-section h2 {
+            font-size: 1.8em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .description-content {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #444;
+            white-space: pre-line;
+            margin-bottom: 40px;
+        }
+
+        /* Call to Action Container */
+        .cta-container {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 40px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+        }
+
+        .buy-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        .buy-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .product-main {
+                flex-direction: column;
+            }
+
+            .product-info {
+                padding: 25px;
+            }
+
+            .cta-container {
+                justify-content: stretch;
+            }
+
+            .buy-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/store" class="navbar-brand"><span>🖥️</span> TechLine Store</a>
+        <div class="nav-links">
+            <a href="/cart" class="nav-btn">
+                🛒 View Cart
+                <span th:if="${session.cart != null and session.cart.totalItemCount > 0}"
+                    th:text="|(${session.cart.totalItemCount})|"
+                    style="font-weight: bold; background: #fff; color: #11998e; padding: 2px 6px; border-radius: 10px;"></span>
+            </a>
+            <a href="/profile" class="nav-btn">👤 My Profile</a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="breadcrumb">
+            <a href="/store">Store</a> >
+            <a th:href="@{/store(categoryId=${product.category?.id})}" th:text="${product.category?.name}">Category</a>
+            >
+            <span th:text="${product.name}"></span>
+        </div>
+
+        <div class="product-main">
+            <div class="product-image-container">
+                <img th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}" th:src="${product.imageUrl}" th:alt="${product.name}" style="max-width: 100%; max-height: 400px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));">
+                <div th:unless="${product.imageUrl != null and !product.imageUrl.isEmpty()}" class="product-image-placeholder">💻</div>
+            </div>
+            <div class="product-info">
+                <div class="product-category" th:text="${product.category?.name}"></div>
+                <h1 class="product-title" th:text="${product.name}"></h1>
+                <div class="product-code" th:text="'Item Code: ' + ${product.code}"></div>
+
+                <div class="product-price">
+                    <small>Rs.</small><span th:text="${product.unitPrice}"></span>
+                </div>
+
+                <div class="stock-status" th:classappend="${product.quantityInStock > 0 ? 'in-stock' : 'out-of-stock'}">
+                    <span th:if="${product.quantityInStock > 0}">✅ In Stock (<span
+                            th:text="${product.quantityInStock}"></span> available)</span>
+                    <span th:unless="${product.quantityInStock > 0}">❌ Out of Stock</span>
+                </div>
+
+                <div class="warranty-box" th:if="${product.warrantyMonths != null}">
+                    🛡️ <span th:text="${product.warrantyMonths}"></span> Months Warranty Details Applicable
+                </div>
+
+                <div class="specs-list" th:if="${product.specifications != null and !product.specifications.isEmpty()}">
+                    <h3>Quick Specs</h3>
+                    <p th:text="${product.specifications}"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="description-section">
+            <h2>Description</h2>
+            <div class="description-content"
+                th:text="${product.description} ?: 'No detailed description available for this product.'">
+            </div>
+
+            <div class="cta-container">
+                <form th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="productId" th:value="${product.id}" />
+                    <button type="submit" class="buy-btn" th:disabled="${product.quantityInStock == 0}">
+                        🛒 <span th:text="${product.quantityInStock == 0 ? 'Out of Stock' : 'Add to Cart'}"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

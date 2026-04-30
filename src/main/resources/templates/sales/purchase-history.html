@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase History - TechLine Computers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #00d2ff;
+            --bg: #e6ecff;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── Header ── */
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header strong {
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            margin-left: 16px;
+            font-weight: 500;
+            font-size: 0.92em;
+            padding: 7px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .nav-links a:hover { background: rgba(255,255,255,0.15); }
+
+        /* ── Page container ── */
+        .page {
+            max-width: 900px;
+            width: 95%;
+            margin: 36px auto 60px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .page-title {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.93em;
+            padding: 8px 16px;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* ── Empty state ── */
+        .empty-state {
+            background: white;
+            border-radius: 20px;
+            padding: 70px 40px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .empty-icon { font-size: 64px; margin-bottom: 16px; }
+        .empty-state h3 { font-size: 1.4em; color: var(--primary); margin-bottom: 8px; }
+        .empty-state p  { color: var(--muted); margin-bottom: 24px; }
+
+        .shop-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .shop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(17,153,142,0.35);
+        }
+
+        /* ── Order card ── */
+        .order-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.2s;
+        }
+
+        .order-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+
+        .order-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #f8fafc;
+            border-bottom: 1px solid transparent;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .order-card.open .order-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .order-meta {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .order-id {
+            font-weight: 700;
+            font-size: 1em;
+        }
+
+        .order-card.open .order-id,
+        .order-card.open .order-date,
+        .order-card.open .badge { color: white; }
+
+        .order-date {
+            font-size: 0.85em;
+            color: var(--muted);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .badge-delivery {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-payment {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .order-card.open .badge-delivery {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .order-card.open .badge-payment {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .order-total {
+            font-weight: 700;
+            font-size: 1.05em;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .order-card.open .order-total { color: #86efac; }
+
+        .chevron {
+            font-size: 0.9em;
+            transition: transform 0.3s;
+        }
+
+        .order-card.open .chevron { transform: rotate(180deg); }
+
+        /* ── Order body (items table) ── */
+        .order-body {
+            display: none;
+            padding: 32px 24px;
+        }
+
+        .order-card.open .order-body { display: block; }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .items-table thead th {
+            text-align: left;
+            padding: 10px 22px;
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .items-table thead th:last-child { text-align: right; }
+
+        .items-table tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.15s;
+        }
+
+        .items-table tbody tr:last-child { border-bottom: none; }
+        .items-table tbody tr:hover { background: #f8fafc; }
+
+        .items-table td {
+            padding: 12px 12px;
+            vertical-align: middle;
+            color: var(--text);
+        }
+
+        .items-table td:last-child { text-align: right; }
+
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-emoji {
+            font-size: 28px;
+            width: 44px;
+            height: 44px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .product-code {
+            font-size: 0.78em;
+            color: var(--muted);
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78em;
+            font-weight: 500;
+        }
+
+        .order-summary-row {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 14px;
+            margin-top: 10px;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        .order-summary-box {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 14px 20px;
+            min-width: 220px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88em;
+            margin-bottom: 6px;
+            color: var(--muted);
+        }
+
+        .summary-line.total {
+            font-size: 1em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+            margin-bottom: 0;
+        }
+
+        /* ── Warranty badges ── */
+        .warranty-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .warranty-active   { background: #dcfce7; color: #15803d; }
+        .warranty-soon     { background: #fef9c3; color: #92400e; }
+        .warranty-expired  { background: #fee2e2; color: #b91c1c; }
+        .warranty-none     { background: #f1f5f9; color: #94a3b8; }
+
+        @media (max-width: 600px) {
+            .order-meta { gap: 8px; }
+            .items-table thead { display: none; }
+            .items-table td { 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: center; 
+                text-align: right !important; 
+                padding: 10px 12px; 
+            }
+            .items-table td::before { 
+                content: attr(data-label); 
+                font-weight: 600; 
+                color: var(--primary); 
+            }
+            .items-table tr { 
+                border-bottom: 2px solid var(--border); 
+                padding: 4px 0; 
+                display: block; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <strong>🖥️ TechLine Computers</strong>
+    <div class="nav-links">
+        <a th:href="@{/store}">🛒 Store</a>
+        <a th:href="@{/profile}">👤 Profile</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit"
+                    style="background:rgba(255,255,255,0.15); color:white; border:none; padding:7px 14px; border-radius:8px; cursor:pointer; font-size:0.92em; font-weight:500;">
+                Logout
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="page">
+
+    <div class="page-header">
+        <h1 class="page-title">🧾 Purchase History</h1>
+        <a th:href="@{/profile}" class="back-btn">← Back to Profile</a>
+    </div>
+
+    <!-- Empty state -->
+    <div th:if="${#lists.isEmpty(sales)}" class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h3>No purchases yet</h3>
+        <p>Your completed orders will appear here once you make a purchase.</p>
+        <a th:href="@{/store}" class="shop-btn">Browse the Store</a>
+    </div>
+
+    <!-- Order cards -->
+    <div th:each="sale, stat : ${sales}">
+        <div class="order-card" th:id="'order-' + ${sale.id}">
+
+            <div class="order-header" th:onclick="'toggleOrder(' + ${sale.id} + ')'">
+                <div class="order-meta">
+                    <span class="order-id" th:text="'Order #' + ${sale.id}">Order #1</span>
+                    <span class="order-date"
+                          th:text="${#temporals.format(sale.saleDate, 'dd MMM yyyy, HH:mm')}">
+                        01 Jan 2026, 14:30
+                    </span>
+                    <span class="badge badge-delivery"
+                          th:text="${sale.deliveryMethod != null ? sale.deliveryMethod : 'Store pickup'}">
+                        Delivery
+                    </span>
+                    <span class="badge badge-payment"
+                          th:text="${sale.paymentMethod != null ? sale.paymentMethod : 'N/A'}">
+                        Payment
+                    </span>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="order-total"
+                          th:text="'Rs. ' + ${#numbers.formatDecimal(sale.totalAmount, 1, 'COMMA', 2, 'POINT')}">
+                        Rs. 0.00
+                    </span>
+                    <span class="chevron">▼</span>
+                </div>
+            </div>
+
+            <div class="order-body">
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th style="text-align:center;">Qty</th>
+                            <th style="text-align:right;">Unit Price</th>
+                            <th style="text-align:right;">Subtotal</th>
+                            <th style="text-align:center;">Warranty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${sale.items}">
+                            <td data-label="Product">
+                                <div class="product-cell">
+                                    <div class="product-emoji">🔧</div>
+                                    <div>
+                                        <div class="product-name" th:text="${item.product.name}">Product Name</div>
+                                        <div class="product-code" th:text="'Code: ' + ${item.product.code}">PD-001</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Category">
+                                <span class="category-tag"
+                                      th:text="${item.product.category != null ? item.product.category.name : '—'}">
+                                    Category
+                                </span>
+                            </td>
+                            <td data-label="Qty" style="text-align:center; font-weight:600;"
+                                th:text="${item.quantity}">1</td>
+                            <td data-label="Unit Price" th:text="'Rs. ' + ${#numbers.formatDecimal(item.unitPrice, 1, 'COMMA', 2, 'POINT')}">
+                                Rs. 0.00
+                            </td>
+                            <td data-label="Subtotal" th:text="'Rs. ' + ${#numbers.formatDecimal(item.totalPrice, 1, 'COMMA', 2, 'POINT')}">
+                                Rs. 0.00
+                            </td>
+                            <!-- Warranty cell: data attributes resolved server-side, badge rendered by JS -->
+                            <td data-label="Warranty" style="text-align:center;"
+                                th:data-sale-date="${#temporals.format(sale.saleDate, 'yyyy-MM-dd')}"
+                                th:data-warranty-months="${item.product.warrantyMonths != null ? item.product.warrantyMonths : 0}"
+                                class="warranty-cell">
+                                <!-- filled by renderWarranty() -->
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="order-summary-row">
+                    <div class="order-summary-box">
+                        <div class="summary-line">
+                            <span>Delivery</span>
+                            <span th:text="${sale.deliveryMethod != null ? sale.deliveryMethod : 'Store pickup'}">—</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Payment</span>
+                            <span th:text="${sale.paymentMethod != null ? sale.paymentMethod : '—'}">—</span>
+                        </div>
+                        <div class="summary-line total">
+                            <span>Total Paid</span>
+                            <span th:text="'Rs. ' + ${#numbers.formatDecimal(sale.totalAmount, 1, 'COMMA', 2, 'POINT')}">
+                                Rs. 0.00
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleOrder(id) {
+        const card = document.getElementById('order-' + id);
+        card.classList.toggle('open');
+    }
+
+    // Auto-open the first (most recent) order
+    (function () {
+        const first = document.querySelector('.order-card');
+        if (first) first.classList.add('open');
+    })();
+
+    // ── Warranty remaining months ──────────────────────────────────────────
+    function renderWarranty() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        document.querySelectorAll('.warranty-cell').forEach(function (cell) {
+            const saleDateStr   = cell.getAttribute('data-sale-date');      // 'yyyy-MM-dd'
+            const warrantyMonths = parseInt(cell.getAttribute('data-warranty-months'), 10);
+
+            if (!saleDateStr || warrantyMonths <= 0) {
+                cell.innerHTML = '<span class="warranty-badge warranty-none">No Warranty</span>';
+                return;
+            }
+
+            // Build expiry date by adding warrantyMonths to sale date
+            const parts   = saleDateStr.split('-');
+            const saleDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            const expiry   = new Date(saleDate);
+            expiry.setMonth(expiry.getMonth() + warrantyMonths);
+
+            // Remaining months (fractional, rounded down)
+            const msPerMonth = 1000 * 60 * 60 * 24 * 30.4375;
+            const remaining  = Math.floor((expiry - today) / msPerMonth);
+
+            let badgeClass, icon, label;
+            if (remaining < 0) {
+                badgeClass = 'warranty-expired';
+                icon       = '❌';
+                label      = 'Expired';
+            } else if (remaining <= 3) {
+                badgeClass = 'warranty-soon';
+                icon       = '⚠️';
+                label      = remaining === 0 ? 'Expires this month' : remaining + ' mo. left';
+            } else {
+                badgeClass = 'warranty-active';
+                icon       = '✅';
+                label      = remaining + ' mo. left';
+            }
+
+            cell.innerHTML =
+                '<span class="warranty-badge ' + badgeClass + '">' +
+                    icon + ' ' + label +
+                '</span>';
+        });
+    }
+
+    renderWarranty();
+</script>
+
+</body>
+</html>

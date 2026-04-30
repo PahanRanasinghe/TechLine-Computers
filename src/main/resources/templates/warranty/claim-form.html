@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Claim - TechLine Computers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="datetime-local"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 8px rgba(42, 82, 152, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(242, 153, 74, 0.3);
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+        }
+
+        .nav-back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">📝</div>
+            <h1>Warranty Claim</h1>
+            <p class="subtitle">Manage and update the details of this warranty claim.</p>
+        </div>
+
+        <form th:action="@{/warranty/claims/save}" th:object="${claim}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="form-group">
+                <label>Service Ticket (optional)</label>
+                <select name="serviceTicketId">
+                    <option value="">-- None --</option>
+                    <option th:each="t : ${tickets}" th:value="${t.id}" th:text="'Ticket #' + t.id + ' - ' + (t.customer != null ? t.customer.name : '')" th:selected="${claim.serviceTicket != null && claim.serviceTicket.id == t.id}">Ticket</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select th:field="*{status}">
+                    <option th:value="SUBMITTED">Submitted</option>
+                    <option th:value="UNDER_REVIEW">Under Review</option>
+                    <option th:value="APPROVED">Approved</option>
+                    <option th:value="REJECTED">Rejected</option>
+                    <option th:value="RESOLVED">Resolved</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea th:field="*{notes}" placeholder="Enter notes here..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Documentation Ref</label>
+                <input type="text" th:field="*{documentationRef}" placeholder="Enter documentation ref...">
+            </div>
+            <button type="submit">Save Claim</button>
+        </form>
+
+        <a href="/warranty/claims" class="nav-back">← Back to Claims</a>
+
+    </div>
+
+</body>
+
+</html>
