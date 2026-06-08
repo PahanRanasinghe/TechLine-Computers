@@ -1,0 +1,224 @@
+/* --- Index Page Local Styles --- */
+.hero-section {
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+    background: #add8e6;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.hero-logo {
+    font-size: 50px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.company-name {
+    color: var(--secondary);
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.hero-title {
+    color: var(--primary);
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+/* About Us Container */
+.about-us-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: #00e6ac;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+    align-items: center;
+    width: 100%;
+}
+
+.about-text h2 {
+    color: var(--primary);
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.about-text h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--secondary);
+    margin-top: 5px;
+}
+
+.about-text p {
+    color: #001a00;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.feature-pill {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s ease;
+}
+
+.feature-pill:hover {
+    transform: translateX(5px);
+    border-color: var(--secondary);
+}
+
+.feature-icon {
+    font-size: 24px;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.feature-pill h4 {
+    color: var(--primary);
+    margin-bottom: 3px;
+    font-size: 1em;
+}
+
+.feature-pill p {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Store layout grid */
+.store-layout {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.sidebar {
+    flex: 0 0 260px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 100px;
+}
+
+.sidebar h3 {
+    color: var(--primary);
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.category-link {
+    display: block;
+    padding: 11px 15px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.category-link.active {
+    background: rgba(42, 82, 152, 0.1);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.category-link:hover:not(.active) {
+    background: #f8fafc;
+    color: var(--text);
+}
+
+.products-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    border-color: var(--secondary);
+}
+
+.price-tag {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: var(--success);
+    margin: 15px 0;
+}
+
+.buy-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.buy-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.buy-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Tablet Responsive setup */
+@media (max-width: 900px) {
+    .about-us-container { grid-template-columns: 1fr; }
+    .store-layout { flex-direction: column; }
+    .sidebar { flex: 1; width: 100%; position: relative; top: 0; }
+}
