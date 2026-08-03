@@ -28,7 +28,7 @@ public class ProductService {
 
     public List<Product> findLowStock() {
         return productRepository.findAll().stream()
-                .filter(Product::isLowStock)
+                .filter(product -> product.isLowStock())
                 .toList();
     }
 
